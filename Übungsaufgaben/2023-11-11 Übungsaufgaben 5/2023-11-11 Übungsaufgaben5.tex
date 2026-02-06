@@ -1,0 +1,337 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{11.11.2023 -- Übungsaufgaben 5}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{5}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\begin{document}
+
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Wir haben in der Vorlesung als Beispiel für einen Körper die komplexen Zahlen kennengelernt.
+
+Eine komplexe Zahl $z\in\mathbb{C}$ wird geschrieben als
+\[
+z = a + ib
+\]
+wobei wir $a = \mathrm{Re}(z)$ als den Realteil von $z$ bezeichnen und $b=\mathrm{Im}(z)$ als den Imaginärteil von $z$
+
+Häufig zeichnen wir eine kompleze Zahl $z$ z.B. $z=2+i$ in der sogenannten Gaußschen Zahlenebene, wobei wir den Realteil in einem zweidimensionalen
+Koordinatensystem auf der einen und den Imaginärteil auf der anderen Achse auftragen.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[very thin,color=lightgray] (-3.2,-3.2) grid (3.2,3.2);
+\draw[->] (-3.2,0) -- (3.4,0) node[right] {$\mathrm{Re}(z)$};
+\draw[->] (0,-3.2) -- (0,3.4) node[above] {$\mathrm{Im}(z)$};
+\foreach \x/\xtext in {-3/-3, -2/-2, -1/-1, 1/1, 2/2, 3/3}
+\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {$\xtext$};
+\foreach \y/\ytext in {-3/-3, -2/-2, -1/-1, 1/1, 2/2, 3/3}
+\draw[shift={(0,\y)}] (2pt,0pt) -- (-2pt,0pt) node[left] {$\ytext$};
+\draw [-stealth, very thick, color=red] (0,0) -- (2,1);
+\node[thick, color=red] at (1.5,1.5) {2+i};
+\end{tikzpicture}
+\end{center}
+
+Gegeben seinen die komplexen Zahlen $z_1=-2+i$, $z_2=1+2i$ und $z_3=2-2i$. 
+\begin{enumerate}[label=(\alph*)]
+\item Berechnen Sie $z_1+z_2$, $z_2-z_3$, $2 \cdot z_1$, $3 \cdot z_2 + 2 \cdot z_3$ und $z_2 + z_3$
+\item Berechnen Sie $z_1 \cdot z_2$
+\item Stellen Sie $z_1$, $z_2$, $z_1+z_2$ und $z_1 \cdot z_2$ in der Gaußschen Zahlenebene dar
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Wir hatten in der Vorlesung $i$ so definiert, daß gilt:
+\[
+i:=\sqrt{-1}
+\]
+Damit können wir dann auch andere Wurzeln aus negativen Zahlen als komplexe Zahl schreiben, z.B.
+\[
+\sqrt{-9} = \sqrt{(-1)\cdot 9} =\sqrt{9}\cdot\sqrt{-1}=3i
+\]
+Finden Sie alle Lösungen für $z\in\mathbb{C}$ für folgende Gleichungen:
+\begin{flalign*}
+~~\text{(i)}&\quad z^2 = -4 &
+\\[1.3ex]
+~~\text{(ii)}&\quad (z-2)^2 = -16 &
+\\[1.3ex]
+~~\text{(iii)}&\quad z^2-4z+13 = 0 &
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Vektoren $\vec{x_a}$, $\vec{y_a}$ und $\vec{z_a}$ aus $\mathbb{R}^3$:
+\[
+\vec{x_a}=\begin{pmatrix} -2 \\ 6 \\ 2 \end{pmatrix}\qquad\qquad
+\vec{y_a}=\begin{pmatrix} 4 \\ -8 \\ -6 \end{pmatrix}\qquad\qquad
+\vec{z_a}=\begin{pmatrix} 7 \\ -11 \\ -9 \end{pmatrix}
+\]
+und die Vektoren $\vec{x_b}$, $\vec{y_b}$ und $\vec{z_b}$:
+\[
+\vec{x_b}=\begin{pmatrix} -2 \\ 6 \\ 2 \end{pmatrix}\qquad\qquad
+\vec{y_b}=\begin{pmatrix} 4 \\ -8 \\ -6 \end{pmatrix}\qquad\qquad
+\vec{z_b}=\begin{pmatrix} 8 \\ -12 \\ -14 \end{pmatrix}
+\]
+Bilden die Vektorn $\vec{x_a}$, $\vec{y_a}$ und $\vec{z_a}$ bzw. die Vektoren $\vec{x_b}$, $\vec{y_b}$ und $\vec{z_b}$ eine Basis des $\mathbb{R}^3$?
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Vektoren $\vec{s}$, $\vec{t}$, $\vec{u}$ und $\vec{v}$ aus $\mathbb{R}^4$:
+\[
+\vec{s}=\begin{pmatrix} 1 \\ 2 \\ 1 \\ -3 \end{pmatrix}\qquad\qquad
+\vec{t}=\begin{pmatrix} 3 \\ 7 \\ 5 \\ -6 \end{pmatrix}\qquad\qquad
+\vec{u}=\begin{pmatrix} 4 \\ 10 \\ 7 \\ -4 \end{pmatrix}\qquad\qquad
+\vec{v}=\begin{pmatrix} -1 \\ 1 \\ 7 \\ 8 \end{pmatrix}
+\]
+Welche Dimension hat die lineare Hülle dieser Vektoren?
+\[
+U = \mathrm{span}\left(\vec{s}, \vec{t}, \vec{u}, \vec{v}\right)
+\]
+
+\subsection{Aufgabe}
+
+Sie betreiben ein Lager in dem sechs verschiedene Produkte gelagert werden. Sie beschreiben den Lagerbestand über einen Vektor $\vec{x}$,
+wobei die Komponenten $x_1$ den Lagerbestand des ersten Produktes, $x_2$ den Lagerbestand des zweiten Produktes usw. darstellt.
+\\
+
+\begin{tabularx}{\textwidth}{YYY}
+Der Lagerbestand am Anfang der Woche ist gegeben durch: &
+Am Montag erhalten Sie eine Lieferung über: &
+Im Laufe der Woche sollen Sie 5 Auslieferungen mit folgenden Mengen realisieren: \\
+& & \\
+$\vec{x} = \begin{pmatrix}375 \\ 120 \\ 15 \\ 235 \\ 817 \\ 5231 \end{pmatrix}$ &
+$\begin{pmatrix}250 \\ 40 \\ 10 \\ 200 \\ 600 \\ 200 \end{pmatrix}$ &
+$\begin{pmatrix}110 \\ 30 \\ 5 \\ 85 \\ 280 \\ 1100 \end{pmatrix}$
+\end{tabularx}
+\\[1.5ex]
+
+Ist dies möglich? 
+
+Wie hoch ist der Lagerbestand der sechs Produkte nach den Auslieferungen?
+
+\newpage
+
+\renewcommand\tabularxcolumn[1]{m{#1}}
+
+\subsection{(K) Aufgabe}
+
+Wir haben uns in der Vorlesung die Gruppe der Drehungen eines gleichseitigen Dreiecks angeschaut 
+\[
+A_3 := \{ D_0, D_{120}, D_{240}\}
+\]
+mit
+
+\begin{center}
+\begin{tabularx}{14cm}{|c|YcY|}
+\hline
+\makebox[2cm][c]{$D_0$}
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+&
+$\Longrightarrow$
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+\\
+\hline
+\makebox[2cm][c]{$D_{120}$}
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+&
+$\Longrightarrow$
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {3};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {1};
+\node[yshift=0.4cm]  at (C) {2};
+\draw[thick, ->] (1,{1/sqrt(3)}) +(210:0.3) arc(210:330:0.3);
+\end{tikzpicture}
+\\
+\hline
+\makebox[2cm][c]{$D_{240}$}
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+&
+$\Longrightarrow$
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {2};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {3};
+\node[yshift=0.4cm]  at (C) {1};
+\draw[thick, ->] (1,{1/sqrt(3)}) +(210:0.3) arc(210:450:0.3);
+\end{tikzpicture}
+\\
+\hline
+\end{tabularx}
+\end{center}
+
+Zusätzlich gibt es noch die Spiegelungen als Kongruenzabbildungen:
+
+\begin{center}
+\begin{tabularx}{14cm}{|c|YcY|}
+\hline
+\makebox[2cm][c]{$S_{12}$}
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+&
+$\Longrightarrow$
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[dashed] (C) -- (1,0);
+\draw[thick,<->] ({1-0.3},{1/sqrt(3)}) -- ({1+0.3},{1/sqrt(3)});
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {2};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {1};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+\\
+\hline
+\makebox[2cm][c]{$S_{23}$}
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+&
+$\Longrightarrow$
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[dashed] (A) -- (1.5,{sqrt(3)/2});
+\draw[thick,<->] ({1-0.3*cos(-60)},{1/sqrt(3)-0.3*sin(-60)}) -- ({1+0.3*cos(-60)},{1/sqrt(3)+0.3*sin(-60)});
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {3};
+\node[yshift=0.4cm]  at (C) {2};
+\end{tikzpicture}
+\\
+\hline
+\makebox[2cm][c]{$S_{13}$}
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {1};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {3};
+\end{tikzpicture}
+&
+$\Longrightarrow$
+&
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2,0);
+\coordinate (C) at (1, {sqrt(3)});
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[dashed] (B) -- (0.5,{sqrt(3)/2});
+\draw[thick,<->] ({1-0.3*cos(60)},{1/sqrt(3)-0.3*sin(60)}) -- ({1+0.3*cos(60)},{1/sqrt(3)+0.3*sin(60)});
+\node[xshift=-0.3cm,yshift=-0.3cm]  at (A) {3};
+\node[xshift=0.3cm,yshift=-0.3cm]  at (B) {2};
+\node[yshift=0.4cm]  at (C) {1};
+\end{tikzpicture}
+\\
+\hline
+\end{tabularx}
+\end{center}
+
+Betrachten Sie die Menge
+\[
+S_3 := \{ D_0, D_{120}, D_{240}, S_{12}, S_{23}, S_{13}\}
+\]
+bezogen auf die Verkettung der Kongruenzabbildungen.
+
+Ist ($S_3$, $\circ$) eine Gruppe? Falls ja, ist diese abelsch?
+
+\end{document}

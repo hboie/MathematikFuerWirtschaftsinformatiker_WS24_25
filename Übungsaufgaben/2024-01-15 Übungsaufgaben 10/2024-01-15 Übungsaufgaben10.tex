@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{siunitx}  
+\usepackage{scalerel}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{15.01.2024 -- Übungsaufgaben 10}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{10}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\DeclareMathOperator{\e}{\mathrm{e}}
+
+\begin{document}
+
+\sisetup{locale = DE}  
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Kreuzen Sie jeweils {\bf die} richtige Lösung an (nur {\bf eine Lösung pro Teilaufgabe} ist richtig)!
+\begin{enumerate}
+\item Sei  $f$ eine reele Funktion, dann ist die reele Funktion $F$ eine Stammfunktion von $f$, wenn gilt
+\begin{multiplechoice}
+\item $f$ ist stetig  und es gilt $\frac{d}{dx}f=F$.
+\item $f$ und $F$ sind stetig und differenzierbar und es gilt $\frac{d}{dx}F=\frac{d}{dx}f$.
+\item $F$ ist differenzierbar und es gilt $\frac{d}{dx}F=f$.
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei  $f$ eine reele Funktion und die reele Funktion $F$ eine Stammfunktion von $f$, dann gilt
+\begin{multiplechoice}
+\itemsep0.2em 
+\item Jedes Vielfache von $F$ ist auch eine Stammfunktion von $f$.
+\item $F+c$ mit $c\in\mathbb{R}$ ist auch eine Stammfunktion von $f$.
+\item Wenn eine Funktion $G$ auch Stammfunktion von $f$ ist, dann folgt zwingend $G=F$.
+\item $f$ ist differenzierbar und es gilt $\frac{d}{dx}f=F$.
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei $f$ eine reele Funktion mit der Stammfunktion $F$:
+\[
+\int f(x)\,dx = F(x)
+\]
+dann gilt:
+\begin{multiplechoice}
+\itemsep0.6em 
+\item $\scaleobj{1.3}{\int} f(mx+c) = F(mx+c)$
+\item $\scaleobj{1.3}{\int} f(mx+c) = \frac{1}{m}F(mx+c)$
+\item $\scaleobj{1.3}{\int} f(mx+c) = \frac{1}{c}F(mx+c)$
+\item $\scaleobj{1.3}{\int} f(mx+c) = m\cdot F(x)+c$
+\end{multiplechoice}
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Berechnen Sie folgende unbestimmte Integrale
+\begin{flalign*}
+~~\text{(a)}&\int \left(3x^2-x+5\right)\,dx&
+\\[1.5ex]
+~~\text{(b)}&\int \e^{2x}\,dx&
+\\[1.5ex]
+~~\text{(c)}&\int 2^x\,dx&
+\\[1.5ex]
+~~\text{(d)}&\int \left(x^3+3^x\right)\,dx&
+\\[1.5ex]
+~~\text{(e)}&\int \left(2x^2+\frac{1}{x}\right)\,dx&
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Berechnen Sie folgende Integrale
+\begin{flalign*}
+~~\text{(a)}&\int\limits_{-2}^{2} \left(x^2-4\right)\,dx&
+\\[1.5ex]
+~~\text{(b)}&\int\limits_{-3}^{1} |x+1|\,dx&
+\\[1.5ex]
+~~\text{(c)}&\int\limits_{-4}^{4} 2^x\,dx&
+\\[1.5ex]
+~~\text{(d)}&\int\limits_{0}^{2} \sqrt{2x+2}\,dx&
+\\[1.5ex]
+~~\text{(e)}&\int\limits_{0}^{2} \frac{1}{3x+1}\,dx&
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Berechnen Sie folgende Integrale mit Hilfe der partiellen Integration
+\begin{flalign*}
+~~\text{(a)}&\int \left(2x+1\right)\,\e^{2x}\,dx&
+\\[1.5ex]
+~~\text{(b)}&\int x^5\,\ln(x)\,dx&
+\\[1.5ex]
+~~\text{(c)}&\int \e^x\,\sin(x)\,dx&
+\\[1.5ex]
+~~\text{(d)}&\int \dfrac{\ln(x)}{x}
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Berechnen Sie folgende Integrale mit Hilfe der Subsitutionsregel
+\begin{flalign*}
+~~\text{(a)}&\int \frac{2x}{x^2+4}\,dx&
+\\[1.5ex]
+~~\text{(b)}&\int \frac{x^2}{1-5x^3}\,dx&
+\\[1.5ex]
+~~\text{(c)}&\int \dfrac{\e^{\sqrt{x}}}{2\sqrt{x}}\,dx&
+\\[1.5ex]
+~~\text{(d)}&\int \dfrac{\e^{x}}{1-\e^{x}}\,dx&
+\\[1.5ex]
+~~\text{(e)}&\int x\,\sin\left(x^2\right)\,dx&
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Berechnen Sie folgende uneigentliche Integrale
+\begin{flalign*}
+~~\text{(a)}&\int\limits_1^\infty \frac{2}{x^3}\,dx&
+\\[1.5ex]
+~~\text{(b)}&\int\limits_{3}^{28} \frac{1}{2\sqrt{x-3}}\,dx&
+\\[1.5ex]
+~~\text{(c)}&\int\limits_0^\infty \dfrac{x}{\left(x^2+1\right)^2}\,dx &\text{(Anm: mit Hilfe der Substitutionsregel)}\qquad\qquad\qquad
+\\[1.5ex]
+~~\text{(d)}&\int\limits_0^\infty x^2\cdot\e^{\scaleobj{1.3}{-x^3}}\,dx &\text{(Anm: mit Hilfe der Substitutionsregel)}\qquad\qquad\qquad
+\end{flalign*}
+
+\end{document}

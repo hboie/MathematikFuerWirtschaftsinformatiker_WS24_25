@@ -1,0 +1,509 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=1cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{siunitx}  
+\usepackage[export]{adjustbox}
+\usepackage{arydshln}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{lastpage}
+\usepackage[nomessages]{fp}
+\usetikzlibrary{calc}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OR]{
+\renewcommand\arraystretch{1.8}
+\sffamily
+\begin{tabular}{|c|p{7.5cm}|c|p{4cm}|p{1.5cm}|}
+\hline
+Name &
+&
+Matrikelnummer &
+&
+Seite \thepage\\
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\renewcommand{\thesubsection}{\arabic{subsection}}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\DeclareMathOperator{\e}{\mathrm{e}}
+
+\begin{document}
+\addtolength{\topmargin}{-0.5cm}
+\sisetup{locale = DE}  
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\thispagestyle{empty}
+
+\newcommand{\ExOne}{4}
+\newcommand{\ExTwo}{5}
+\newcommand{\ExThree}{4}
+\newcommand{\ExFour}{6}
+\newcommand{\ExFive}{9}
+\newcommand{\ExSix}{9}
+\newcommand{\ExSeven}{8}
+\newcommand{\ExEight}{8}
+\newcommand{\ExNine}{8}
+\newcommand{\ExTen}{8}
+\newcommand{\ExEleven}{11}
+\newcommand{\ExTwelve}{12}
+\newcommand{\ExThirteen}{8}
+
+\FPeval{\ExSum}{clip(\ExOne+\ExTwo+\ExThree+\ExFour+\ExFive+\ExSix+\ExSeven+\ExEight+\ExNine+\ExTen+\ExEleven+\ExTwelve+\ExThirteen)}
+
+\begin{tabularx}{\textwidth}{XX}
+\includegraphics[scale=0.9,valign=t]{"HHN_Logo.jpg"}
+&
+\begin{minipage}{0.5\textwidth}
+\sffamily
+\vspace{0.5cm}
+Prüfer: Dr.\ Hans Boie\\
+Studiengang Wirtschaftsinformatik
+\end{minipage}
+\end{tabularx}
+\vspace{0.5cm}
+
+{\Large\bf\sffamily
+Klausur: 282110 - Mathematik für Wirtschaftsinformatiker (WIN 1)\\
+Wintersemester 2023/24, 29.\ Januar 2024}
+\vspace{0.3cm}
+
+{\sffamily
+{\bf\sffamily Dauer:} 120min}
+\vspace{0.3cm}
+
+{\sffamily
+{\bf\sffamily Erlaubte Hilfsmittel:}
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Hans-Jochen Bartsch, "kleine Formelsammlung Mathematik", HanserVerlag, München (2023)
+\item Ein "Spick-Zettel" DIN A4 (beidseitig) - selbst erstellt und handgeschrieben
+\item Ein nicht-programmierbarer Taschenrechner ohne Matrizen-Funktion oder Funktionen zu Lösung von Gleichungen, Ungleichungen oder Gleichungssystemen. Freigegebene Typen:
+{\bf\sffamily Texas~Instruments} TI-30 X Plus MultiView, TI-30X Plus MathPrint,
+{\bf\sffamily  Casio} FX-87DEX classwiz, fx-85DE CW, fx-87DE PLUS, fx-87DE PLUS-2, fx-86DE PLUS, fx-85ES, fx-85DE PLUS, fx-82DE PLUS,
+{\bf\sffamily Sharp} WriteView EL-W550XG, {\bf\sffamily RENUS} scientific calculator SYJSQ01
+\item Übersichtsblätter zur Vorlesung (Ilias) "2 Ableitungsregeln" und "3 Integrationsregeln" 
+\end{itemize}
+}
+\vspace{0.3cm}
+
+{\sffamily
+{\bf\sffamily Allgemeine Hinweise:}
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Die Klausur besteht insgesamt (inkl.\ Deckblatt) aus \pageref{LastPage} Seiten. Kontrollieren Sie die Klausur vor Beginn auf Vollständigkeit.
+\item Schreiben Sie auf jedes Blatt und Klausurbögen deutlich an den vorgesehenen Stellen Ihren Namen sowie Ihre Matrikelnummer! Reißen Sie die Klausur nicht auseinander! Nicht zuordenbare Blätter werden nicht gewertet!
+\item Nutzen Sie das Klausurpapier zur Beschreibung Ihrer Lösungen.
+\item Die angegebene Punktzahl gibt einen groben Hinweis, wie lange Sie für die jeweilige Aufgabe zunächst einkalkulieren sollten.
+\item Lesen Sie die Aufgaben genau durch und beantworten Sie diese möglichst knapp aber exakt.
+\item Bitte bemühen Sie sich um eine gut lesbare Handschrift! Es werden nur leserliche Klausuren bewertet!
+\end{itemize}
+}
+\vspace{0.1cm}
+
+{\bf\sffamily Viel Erfolg!}
+\vspace{0.3cm}
+
+\renewcommand\arraystretch{1.8}
+\sffamily
+\begin{tabular}{|c|p{8.5cm}|c|p{4.7cm}|}
+\hline
+Name & &
+Matrikelnummer & \\
+\hline
+\end{tabular}
+\vspace{-0.2cm}
+\renewcommand\arraystretch{1}
+
+\begin{tabularx}{\linewidth}{X}
+	\hfill \\ \hdashline 
+\end{tabularx}
+\vspace{-0.5cm}
+
+{\small\bf\sffamily Korrekturbereich}
+\vspace{0.2cm}
+
+\newcolumntype{z}[1]{>{\centering\arraybackslash\hspace{0pt}}p{0.6cm}|}
+
+\renewcommand\arraystretch{1.9}
+\begin{tabular}{|c|z|z|z|z|z|z|z|z|z|z|z|z|z|c|}
+\hline
+Aufgabe & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & \makecell{Gesamt-\\punktzahl} \\
+\hline
+\makecell{Maximal-\\punktzahl} & \ExOne & \ExTwo & \ExThree & \ExFour &  \ExFive & \ExSix  & \ExSeven & \ExEight & \ExNine & \ExTen 
+& \ExEleven & \ExTwelve & \ExThirteen & \ExSum \\
+\hline
+\makecell{erreichte\\Punktzahl} &    &    &    &    &    &     &     &     &     &     &     &     &     &  \\
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+\vspace{0.9cm}
+
+\renewcommand\arraystretch{1.8}
+\sffamily
+\begin{tabular}{|p{5.8cm}|p{5.8cm}|p{5.8cm}|}
+\hline
+$\square$ Nicht bestanden & $\square$ Bestanden &
+Note \\
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+
+\rmfamily
+\newpage 
+\addtolength{\topmargin}{0.5cm}
+
+\subsection{Aufgabe \thesubsection\ (\ExOne\ Punkte)}
+Kreuzen Sie jeweils {\bf die} richtige Lösung an (nur {\bf eine Lösung pro Teilaufgabe} ist richtig)!\\
+Jede Teilaufgabe, bei der genau die richtige Lösung angekreuzt wurde, gibt einen Punkt.
+\begin{enumerate}
+\item Wir betrachten die dargestellte Abbildung:
+
+\setlength\tabcolsep{0pt}
+\begin{tabularx}{\linewidth}{cY}
+\raisebox{0.4cm}{\adjustbox{valign=b}{\begin{minipage}{9cm}
+\[
+f : X \longrightarrow Y
+\]
+Charakterisieren Sie diese Abbildung:
+\begin{multiplechoice}
+\itemsep0.1em 
+\item $f$ ist injektiv, aber nicht  surjektiv
+\item $f$ ist bijektiv
+\item $f$ ist surjektiv, aber nicht injektiv
+\item $f$ ist weder surjektiv noch injektiv
+\end{multiplechoice}
+\end{minipage}}}
+ &
+\raisebox{1cm}{\begin{tikzpicture}[scale=0.8]
+\draw (0,0) ellipse (1cm and 2cm);
+\draw (4cm,0) ellipse (1cm and 2cm);
+\coordinate (A1) at (0.4cm,1.2cm);
+\coordinate (B1) at (0.4cm, 0.4cm);
+\coordinate (C1) at (0.4cm, -0.4cm);
+\coordinate (D1) at (0.4cm, -1.2cm);
+\node[xshift=-0.3cm]  at (A1) {$x_1$};
+\node[xshift=-0.3cm]  at (B1) {$x_2$};
+\node[xshift=-0.3cm]  at (C1) {$x_3$};
+\node[xshift=-0.3cm]  at (D1) {$x_4$};
+\node[xshift=-0.8cm,yshift=1.6cm] at (0,0) {$X$};
+\coordinate (A2) at ($(A1)+(3.3cm,-0.2cm)$);
+\coordinate (B2) at ($(B1)+(3.3cm,-0.4cm)$);
+\coordinate (C2) at ($(C1)+(3.3cm,-0.6cm)$);
+\node[xshift=+0.3cm]  at (A2) {$y_1$};
+\node[xshift=+0.3cm]  at (B2) {$y_2$};
+\node[xshift=+0.3cm]  at (C2) {$y_3$};
+\node[xshift=0.8cm,yshift=1.6cm] at (4cm,0) {$Y$};
+\draw[thick,->] (A1) -- (A2);
+\draw[thick,->] (B1) -- (C2);
+\draw[thick,->] (C1) -- (B2);
+\draw[thick,->] (D1) -- (B2);
+\end{tikzpicture}}
+\end{tabularx}
+\vspace{0.1cm}
+\item Seien $f$ und $g$ zwei Abbildungen
+\[
+f : X \longrightarrow Y \qquad\qquad g : Y \longrightarrow Z
+\]
+wobei $f$ bijektiv ist und $g$ injektiv aber nicht surjektiv. Was gilt dann für die Verkettung $g\circ f$?
+\begin{multiplechoice}
+\itemsep0.2em 
+\item $g\circ f$ ist injektiv, aber nicht  surjektiv
+\item $g\circ f$ ist bijektiv
+\item $g\circ f$ ist surjektiv, aber nicht injektiv
+\item $g\circ f$ ist weder surjektiv noch injektiv
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Seien $X$ und $Y$ zwei Mengen und $f$ eine injektive Abbildung
+\begin{flalign*}
+f : X & \longrightarrow Y \\[0.5mm]
+x & \longmapsto f(x)
+\end{flalign*}
+und $y \in Y$ ein beliebiges Element in $Y$ und $f^{-1}\left(\{y\}\right)$ das Urbild einer Untermenge von $Y$, die nur das Element $y$ enthält.
+Dann gilt
+\begin{multiplechoice}
+\itemsep0.2em 
+\item $f^{-1}\left(\{y\}\right)$ ist leer oder enthält ein oder mehr Elemente
+\item $f^{-1}\left(\{y\}\right)$ enthält immer mehr als ein Element
+\item $f^{-1}\left(\{y\}\right)$ enthält immer genau ein Element
+\item $f^{-1}\left(\{y\}\right)$ ist leer oder enthält genau ein Element
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Seien $a$ und $b$ zwei Aussagen. Zu welchem der unten aufgeführten Ausdrücke ist der Ausdruck 
+$\lnot\left(\lnot\, a \land b\right)$ äquivalent?
+\begin{multiplechoice}
+\itemsep0.2em 
+\item $a \land\lnot\, b$
+\item $\lnot\,a \lor\lnot\, b$
+\item $a \lor\lnot\, b$
+\item $\lnot\, a \lor b$
+\end{multiplechoice}
+\end{enumerate}
+\newpage
+
+\subsection{Aufgabe \thesubsection\ (\ExTwo\ Punkte)}
+Kreuzen Sie jeweils {\bf die} richtige Lösung an (nur {\bf eine Lösung pro Teilaufgabe} ist richtig)!\\
+Jede Teilaufgabe, bei der genau die richtige Lösung angekreuzt wurde, gibt einen Punkt.
+\begin{enumerate}
+\item Sei $V$ ein reeler Vektorraum und $v, w\in V$ zwei beliebige Vektoren in $V$, dann gilt
+\begin{multiplechoice}
+\itemsep0.2em 
+\item Das Sklarprodukt $\langle v,w \rangle$ ist auch ein Vektor in $V$.
+\item Jede Linearkombination von $v$ und $w$ ist wieder ein Vektor in $V$.
+\item Hat $V$ die Dimension 2, so sind $v$ und $w$ linear unabhängig.
+\item Sind $v$ und $w$ linear unabhängig, so gilt $V$ die Dimension 2.
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei $V$ ein reeler Vektorraum und die Vektoren $u, v, w\in V$ bilden eine Basis von $V$, dann gilt
+\begin{multiplechoice}
+\itemsep0.2em 
+\item $u$, $v$ und $w$ müssen linear abhängig sein.
+\item Die Dimension von $V$ muss größer als 3 sein.
+\item Jeder Vektor in $V$ lässt sich als Linearkombination von $u$, $v$ und $w$ schreiben.
+\item $u$, $v$ und $w$ sind auch Elemente jedes Untervektorraums von $V$.
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei $V$ ein reeler Vektorraum, die Vektoren $v, w\in V$ zwei linear unabhängige Vektoren in $V$ und $U$ die lineare Hülle bzw.\ das Erzeugnis von $v$ und $w$
+\[
+U := \mathrm{span}\left(v, w\right)
+\]
+dann gilt:
+\begin{multiplechoice}
+\itemsep0.2em 
+\item $U$ ist ein Untervektorraum von $V$ mit der Dimension 2.
+\item $U$ ist ein Untervektorraum von $V$ und $U$ und $V$ haben die Dimension 2.
+\item Es gilt $U=V$ und $\mathrm{dim}(V)=2$.
+\item $U$ ist kein Untervektorraum von $V$, da nicht jede Linearkombination von $v$ und $w$ zwingend auch ein Element von $U$ sein muss.
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei $A$ eine symmetrische Matrix, es gilt:
+\begin{multiplechoice}
+\itemsep0.2em 
+\item symmetrische Matrizen sind nie invertierbar
+\item $A$ ist genau dann invertierbar, wenn für die Determinante gilt: $|A|\neq 0$
+\item $A$ ist genau dann invertierbar, wenn für die Determinante gilt: $|A| = 0$
+\item symmetrische Matrizen sind immer invertierbar
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Seien $A$ und $B$ zwei invertierbare Matrizen und $A^{-1}$ die inverse Matrix zu $A$ und $B^{-1}$ die inverse Marix zu $B$, dann gilt:
+\begin{multiplechoice}
+\itemsep0.2em 
+\item $A\cdot B = B\cdot A$
+\item $A\cdot B$ ist auch invertierbar und es gilt: $(A\cdot B)^{-1}=B^{-1}\cdot A^{-1}$
+\item  $A\cdot B$ ist auch invertierbar und es gilt: $(A\cdot B)^{-1}=A^{-1}\cdot B^{-1}$
+\item $A\cdot B^{-1} = E$
+\end{multiplechoice}
+\end{enumerate}
+
+\newpage
+
+\subsection{Aufgabe \thesubsection\ (\ExThree\ Punkte)}
+Kreuzen Sie jeweils {\bf die} richtige Lösung an (nur {\bf eine Lösung pro Teilaufgabe} ist richtig)!\\
+Jede Teilaufgabe, bei der genau die richtige Lösung angekreuzt wurde, gibt einen Punkt.
+\begin{enumerate}
+\item Sei  $\sum\limits_{n=0}^{\infty}a_n$ eine Reihe so gilt:
+\begin{multiplechoice}
+\item Ist $\sum\limits_{n=0}^{\infty}a_n$ konvergent, so ist $\left(a_n\right)_{n\in\mathbb{N}}$ eine Nullfolge.
+\item Ist $\left(a_n\right)_{n\in\mathbb{N}}$ eine Nullfolge, so ist $\sum\limits_{n=0}^{\infty}a_n$ konvergent.
+\item Ist $\left(a_n\right)_{n\in\mathbb{N}}$ eine Nullfolge, so ist $\sum\limits_{n=0}^{\infty}a_n$ divergent.
+\item $\sum\limits_{n=0}^{\infty}a_n$ ist konvergent $\Leftrightarrow$ $\left(a_n\right)_{n\in\mathbb{N}}$ ist eine Nullfolge
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Welche der folgenden Aussagen über Polynomfunktionen einer Variablen ist richtig?
+\begin{multiplechoice}
+\itemsep0.2em 
+\item Jede Polynomfunktion ist auf $\mathbb{R}$ stetig und beliebig oft stetig differenzierbar.
+\item Jede Polynomfunktion hat mindestens eine reele Nullstelle.
+\item Jede Polynomfunktion ist auf $\mathbb{R}$ beliebig oft differenzierbar, ist aber nicht zwingend stetig.
+\item Jede Polynomfunktion ist auf $\mathbb{R}$ stetig, aber nicht zwingend differenzierbar.
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei $f: \mathbb{R}  \longrightarrow \mathbb{R}^+$ gegeben mit
+\[
+f(x)=\e^{-x}
+\]
+dann gilt für die Umkehrfunktion $f^{-1}(x)$:
+\begin{multiplechoice}
+\itemsep0.6em 
+\item $f^{-1}(x) =\frac{1}{x}$
+\item $f^{-1}(x) = -\frac{1}{x}$
+\item $f^{-1}(x) =\ln(-x)$
+\item $f^{-1}(x) =-\ln(x)$
+\end{multiplechoice}
+\vspace{0.3cm}
+\item Sei $f: \mathbb{R}^2  \longrightarrow \mathbb{R}$ eine zweifach partiell differenzierbare reelle Funktion zweier Variablen, 
+dann hat $f$ an der Stelle $(x_1, x_2)$ ein lokales Maximum, wenn gilt:
+\begin{multiplechoice}
+\item $\nabla f(x_1,x_2) = 0$ und $H_f(x_1,x_2)$ ist positiv definit
+\vspace{0.2cm}
+\item $H_f(x_1,x_2)=0$ und $\dfrac{\partial}{\partial x_1} f(x_1,x_2)=0$
+\item $\nabla f(x_1,x_2) = 0$ und die Determinante $|H_f(x_1,x_2)|>0$ und $\dfrac{\partial^2}{\partial x_1 \partial x_1} f(x_1,x_2)<0$
+\item $\dfrac{\partial^2}{\partial x_1 \partial x_1} f(x_1,x_2)=0$ und $\dfrac{\partial^2}{\partial x_2 \partial x_2} f(x_1,x_2)=0$
+\end{multiplechoice}
+\end{enumerate}
+
+\subsection{Aufgabe \thesubsection\ (\ExFour\ Punkte)}
+
+Zeigen Sie, dass die Ausdrücke
+\[
+\left(\lnot\,a\land b\right)\lor\left(\lnot\,b\land a\right)
+\]
+und
+\[
+\left(\lnot\,a\lor\lnot\, b\right)\land\left(a\lor b\right)
+\]
+äquivalent sind.
+
+\subsection{Aufgabe \thesubsection\ (\ExFive\ Punkte)}
+
+Geben Sie jeweils die Definitionsmenge und die Lösungsmenge der Gleichungen an (für reele Zahlen):
+\begin{flalign*}
+~~\text{(a)}&\quad x\left(2x+1\right) = 3 &
+\\[1.5ex]
+~~\text{(b)}&\quad \dfrac{5x^2-37}{x-1}=4x+2 &
+\\[1.5ex]
+~~\text{(c)}&\quad \frac{1}{3}\e^{2x} - \e^{3-x}=0 &
+\end{flalign*}
+
+\subsection{Aufgabe \thesubsection\ (\ExSix\ Punkte)}
+Geben Sie die Definitionsmenge und die Lösungsmenge (für reele Zahlen) an:
+\begin{flalign*}
+~~\text{(a)}&\quad \dfrac{2x-4}{x+3} > 1 &
+\\[1.5ex]
+~~\text{(b)}&\quad 10 > 5|x-3| &
+\end{flalign*}
+
+\subsection{Aufgabe \thesubsection\ (\ExSeven\ Punkte)}
+Lösen Sie das lineare Gleichungssystem z.B.\ mit dem Gauß-Algorithmus und geben Sie, falls möglich die Lösungsmenge an:
+\begin{alignat*}{5}
+  &2x_1& \,+\,   &x_2& \,-\,   &x_3& &= 3\\
+  &x_1&      &       &  \,+\,&x_3& &= 1\\
+-&x_1& \,-\,   &2x_2& \,+\, &x_3& &= 5
+\end{alignat*}
+
+\newpage
+\subsection{Aufgabe \thesubsection\ (\ExEight\ Punkte)}
+Gegen sind die Matrizen $A$ und $B$ mit:
+\[
+A=\begin{pmatrix} 
+-1	& 3	&5\\
+-1	& -2	& 4
+\end{pmatrix}\qquad\qquad
+B=\begin{pmatrix} 
+-3	& 2\\
+-2	& -3\\
+2	& 1
+\end{pmatrix}
+\]
+Berechnen Sie:
+\begin{enumerate}
+\item $A\cdot B$
+\item $A + B^T$
+\end{enumerate}
+
+\subsection{Aufgabe \thesubsection\ (\ExNine\ Punkte)}
+
+Gegeben ist die Matrix $C$:
+\[
+C=\begin{pmatrix} 
+-1	& \frac{3}{2}\\[0.5ex]
+2	& -2
+\end{pmatrix}
+\]
+\begin{enumerate}
+\item Bestimmen Sie die Determinante der Matrix $C$.
+\item Ist die Matrix $C$ invertierbar?
+\item Falls ja, geben Sie die Inverse Matrix $C^{-1}$ an.
+\end{enumerate}
+
+\subsection{Aufgabe \thesubsection\ (\ExTen\ Punkte)}
+
+Betimmen Sie die erste Ableitung für folgende reele Funktionen:
+\begin{flalign*}
+~~\text{(a)}&\quad f(x) = 2x^3 - 5x + 3\sqrt{x} &
+\\[1.7ex]
+~~\text{(b)}&\quad f(x) = \frac{1}{2x^2-5} &
+\\[1.7ex]
+~~\text{(c)}&\quad f(x) = \left(4x^3-5\right)\cdot\e^{2x} &
+\end{flalign*}
+
+\subsection{Aufgabe \thesubsection\ (\ExEleven\ Punkte)}
+
+Betrachten Sie die Funktion
+\begin{flalign*}
+f : \mathbb{R}^2 & \longrightarrow \mathbb{R} \\[0.5mm]
+(x_1,x_2) & \longmapsto f(x_1,x_2) = 2x_1x_2 - x_1^2 - 2x_2^2 + 12x_1 -16x_2 +35
+\end{flalign*}
+\begin{enumerate}
+\item Bestimmen Sie die ersten partiellen Ableitungen $\dfrac{\partial}{\partial x_1}f(x_1,x_2)$ und $\dfrac{\partial}{\partial x_2}f(x_1,x_2)$.
+\item Welche Punkte $(x_1,x_2)$ erfüllen die notwendige Bedingung für lokale Extremwerte?
+\item Bestimmen Sie die Hesse-Matrix $H_f(x_1,x_2)$.
+\item Prüfen Sie bei dem/n in (b) ermittelten Punkt/en, ob es sich jeweils um ein lokales Maximum, ein lokales Minimum oder gar keinen lokalen Extremwert handelt.
+\end{enumerate}
+
+\newpage
+\subsection{Aufgabe \thesubsection\ (\ExTwelve\ Punkte)}
+
+Ein Unternehmen verkauft von einem Produkt die Menge $x$ in der Woche. Hierbei wird ein Preis $p(x)$ am Markt erzielt von:
+\[
+p(x)=995 - 2\, x
+\] 
+Die Kosten für die Herstellung von $x$ dieser Produkte in der Woche setzen sich zusammen aus Fixkosten, die unabhängig von der Menge der produzierten Produkte sind:
+\[
+K_f = 450
+\]
+und variablen Kosten pro Stück von
+\[
+K_v = 455  - \frac{1}{2}\,x
+\]
+Somit ergeben sich die gesamten Kosten für $x$ Produkte in der Woche zu:
+\[
+K(x)=K_f + K_v\cdot x
+\]
+\begin{enumerate}
+\item Bestimmen Sie die Erlösfunktion $E(x)$.
+\item Bestimmen Sie die Kostenfunktion $K(x)$ und die Grenzkostenfunktion.
+\item In einer einfachen Betrachtung ergibt sich der Gewinn als $G(x)=E(x)-K(x)$.\\ Bestimmen Sie die Gewinnfunktion $G(x)$.
+\item Bei welcher Stückzahl $x$ wird der Gewinn maximal?
+\item Wie hoch ist der maximale Gewinn?
+\item Die Ableitung $E\,'(x)$ der Erlösfunktion wird auch als Grenzerlösfunktion bezeichnet. Beschreiben Sie allgemein, was an den Stellen passiert, an denen sich Grenzkostenfunktion und
+Grenzerlösfunktion schneiden.
+\end{enumerate}
+
+\subsection{Aufgabe \thesubsection\ (\ExThirteen\ Punkte)}
+Bestimmen Sie folgende Integrale:
+\begin{flalign*}
+~~\text{(a)}&\quad \int\limits_1^3 \left(6x^2-2x+4\right)\,dx&
+\\[1.7ex]
+~~\text{(b)}&\quad \int\limits_{-1}^1 |x|\,dx &
+\end{flalign*}
+
+\end{document}

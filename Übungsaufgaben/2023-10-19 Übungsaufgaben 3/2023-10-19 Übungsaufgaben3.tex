@@ -1,0 +1,125 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{19.10.2023 -- Übungsaufgaben 3}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{3}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\begin{document}
+
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Geben Sie jeweils Definitionsmenge und Lösungsmenge der Gleichungen an
+\begin{flalign*}
+~~\text{(i)}&\quad 4(x-6)=16(1-x) &
+\\[1.3ex]
+~~\text{(ii)}&\quad \frac{1}{4}\left(\frac{5}{x}-1\right)=1 &
+\\[1.5ex]
+~~\text{(iii)}&\quad \frac{3x+1}{x-1}=\frac{4}{x-1} &
+\\[1.3ex]
+~~\text{(iv)}&\quad 2x^2-4x=\frac{5}{2} &
+\\[1.3ex]
+~~\text{(v)}&\quad 2x^2+\frac{1}{2}x+1=x^2+3x+\frac{5}{2} &
+\\[1.3ex]
+~~\text{(vi)}&\quad 4x^3-4x^2-35x=0 &
+\\[1.3ex]
+~~\text{(vii)}&\quad 2^{3x}=8 &
+\\[1.3ex]
+~~\text{(viii)}&\quad \frac{x-1}{2x-4} = \frac{2x+2}{x-2} &
+\\[1.3ex]
+~~\text{(ix)}&\quad 3x^3 = 147x &
+\\[1.3ex]
+~~\text{(x)}&\quad 3e^{2x} = 5 &
+\\[1.3ex]
+~~\text{(xi)}&\quad 2e^{2x} - e^{x-2} = 0 &
+\\[1.3ex]
+~~\text{(xii)}&\quad \frac{x}{2}e^{2x} + \left(x e^x\right)^2 - \dfrac{1}{2e^{-2x}} = 0 &
+\\[1.5ex]
+~~\text{(xiii)}&\quad 3(x+1) = 2(x+1) &
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Löse nach der angegebenen Variablen auf:
+
+\begin{minipage}{10cm}
+\begin{flalign*}
+~~\text{(i)}&\quad \text{auflösen nach $Y$:} \quad Y= c_a + c_Y \cdot Y +  I  &  \qquad \text{mit $c_Y < 1$}
+\\[1.3ex]
+~~\text{(ii)}&\quad \text{auflösen nach $L$:} \quad A \cdot K^\alpha \cdot L^\beta= Y & \qquad \text{mit $A, K, Y, \alpha, \beta > 0$}
+\\[1.3ex]
+~~\text{(iii)}&\quad \text{auflösen nach $r$:} \quad M=0.15 Y + 74.5 (r-2)^{-0.78} \qquad & \text{mit $M,Y>0$ und $r > 2$}
+\\[1.3ex]
+~~\text{(iv)}&\quad \text{auflösen nach $L$:} \quad F=14\cdot K^{\frac{1}{5}}\cdot L^{\frac{2}{5}} & \qquad \text{mit $F,K > 0$}
+\\[1.3ex]
+\end{flalign*}
+\end{minipage}
+
+\newpage
+\subsection{Aufgabe}
+
+Geben Sie die Lösungsmenge an:
+\begin{flalign*}
+~~\text{(i)}&\quad 3-5x \ge 2-x &
+\\[1.3ex]
+~~\text{(ii)}&\quad \frac{7}{x-2} \le 4 &
+\\[1.9ex]
+~~\text{(iii)}&\quad \frac{3x-1}{x+3} > 0 &
+\\[1.9ex]
+~~\text{(iv)}&\quad x^2 > 4 &
+\\[1.5ex]
+~~\text{(v)}&\quad 4x(x-2) \le -3 &
+\\[1.5ex]
+~~\text{(vi)}&\quad 9x^3-9x^2-4x \ge 0 &
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Geben Sie die Lösungsmenge an:
+\begin{flalign*}
+~~\text{(i)}&\quad |1-3x|=4 &
+\\[1.9ex]
+~~\text{(ii)}&\quad |2x-6|+2=x+5 &
+\\[1.9ex]
+~~\text{(iii)}&\quad \frac{|x-4|}{x+2}=\frac{x-1}{x+7} &
+\\[1.9ex]
+~~\text{(iv)}&\quad 3|x-2|>4 &
+\\[1.9ex]
+~~\text{(v)}&\quad x-|2x-6| \ge 0 &
+\\[1.9ex]
+~~\text{(vi)}&\quad |3x+1|-|5-2x|-2x = 0 &
+\end{flalign*}
+
+
+\end{document}

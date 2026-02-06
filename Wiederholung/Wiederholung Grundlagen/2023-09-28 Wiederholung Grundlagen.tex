@@ -1,0 +1,193 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{Wiederholung Grundlagen}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+\begin{document}
+
+\subsection*{Algebraische Grundlagen}
+
+\begin{tabularx}{\textwidth}{ lYYl }
+&
+(Addition)
+& 
+(Multiplikation)
+&
+\\[1.3ex]
+Kommutativgesetzt
+&
+$ a + b = b + a $
+&
+$ ab = a \cdot b = b \cdot a = ba $
+&
+\\[1.3ex]
+Assoziativgesetzt
+&
+$ a + (b + c) = ( a + b ) + c = a + b + c $
+&
+$ a \cdot (b \cdot c) = (a \cdot b) \cdot c = a \cdot b \cdot c $
+&
+\\[1.3ex]
+Distributivgesetzt
+&
+\mc{Y}{$a \cdot ( b + c ) = a \cdot b + a \cdot c$}
+&
+\\[1.3ex]
+neutrales Element
+&
+$0 + a = a + 0 = a$
+&
+$1 \cdot a = a \cdot 1 = a$
+&
+\\[1.3ex]
+inverses Element
+&
+$a + (-a) = (-a) + a = 0$
+&
+$a \cdot \frac{1}{a} = \frac{1}{a} \cdot a = 1$
+&
+\small{$a \neq 0$}
+\\[1.3ex]
+&
+$-(-a) = a$
+&
+$\cfrac{1}{~~\cfrac {1}{a}~~} = a$
+&
+\small{$a \neq 0$}
+\\[6.3ex]
+Subtraktion / Division
+&
+$a-b := a + (-b)$
+&
+$a:b = \frac{a}{b} := a \cdot\frac{1}{b}$
+&
+\small{$b \neq 0$}
+\\[1.3ex]
+&
+$(-a) b = a (-b) =-ab$
+&
+$(-a)(-b) = ab$
+&
+\end{tabularx}
+
+\subsection*{Binomische Formeln}
+
+\begin{align*}
+\left( a + b \right)^2 &= a^2 + 2ab + b^2 \\
+\left( a - b \right)^2 &= a^2 - 2ab + b^2  \\
+( a + b )(a - b) &= a^2 - b^2
+\end{align*}
+
+\subsection*{Bruchrechnung}
+
+\begin{tabularx}{\textwidth}{ Yp{1.5cm} }
+{
+\begin{align*}
+\frac{a}{c} \cdot \frac{b}{d} &= \frac{ab}{cd}
+&
+\frac{\frac{a}{c}}{~\frac{b}{d}~} &= \frac{a}{c} \cdot \frac{d}{b} =  \frac{ad}{cb} 
+&
+&
+\\[1.3ex]
+a \cdot\frac{b}{c} &= \frac{ab}{c} = \frac{a}{c}\cdot b
+&
+\frac{\frac{a}{b}}{~c~} &= \frac{a}{bc} 
+& 
+\frac{a}{~\frac{b}{c}~} &= \frac{ac}{b} 
+\\[1.3ex]
+\frac{a}{c} \pm \frac{b}{c} &= \frac{a \pm b}{c}
+&
+\frac{a}{c} \pm \frac{b}{d} &= \frac{ad}{cd} \pm \frac{bc}{cd} = \frac{ad \pm bc}{cd}
+&
+&
+\end{align*}
+}
+&
+\small{
+\begin{align*}
+\\[-1ex]
+b,c,d &\neq 0
+\\[4ex]
+b,c &\neq 0
+\\[4ex]
+c,d &\neq 0
+\end{align*}
+}
+\end{tabularx}
+
+\subsection*{Potenzen}
+
+\begin{align*}
+a^n &:= \underbrace{a \cdot a \cdot a \cdots a \cdot a}_{\text{$n$-mal}}
+&
+a^{-n} &:= \frac{1}{a^n}
+\\[1.3ex]
+a^n \cdot a^m &= a^{n+m}
+&
+\frac{a^n}{a^m} &= a^{n-m}
+\\[1.5ex]
+a^n \cdot b^n &= \left(a\cdot b\right)^n
+&
+\frac{a^n}{b^n} &= \left(\frac{a}{b}\right)^n
+\\[1.5ex]
+\left(a^n\right)^m &= a^{n \cdot m}
+&
+a^0 &= 1
+\end{align*}
+
+\newpage
+
+\subsubsection*{Potenzen (forts.)}
+
+\begin{align*}
+a^\frac{1}{2} &= \sqrt{a} 
+&
+a^\frac{n}{2} &= \sqrt{a^n} 
+\\[1.3ex]
+a^\frac{m}{n} &= \sqrt[n]{a^m} 
+&
+a^{-\frac{m}{n}} &= \frac{1}{\sqrt[n]{a^m}} 
+\end{align*}
+
+\subsection*{Logarithmus}
+
+\[
+a^b = c 
+~~ \Rightarrow ~~
+b = \log_a c
+\]
+\begin{align*}
+\log_a ( b \cdot c ) &= \log_a b + \log_a c
+&
+\log_a \left( \frac{b}{c} \right) &= \log_a b - \log_a c
+\\[1.3ex]
+\log_a \left( b^n \right) &= n \cdot \log_a b
+&
+\log_a \sqrt[n]{ b} &= \frac{1}{n} \cdot \log_a b 
+\\[1.7ex]
+\log_a a &= 1
+&
+\log_a 1 &= 0
+\\[1.3ex]
+\log_a c &= \frac{\log_b c}{\log_b a}
+\end{align*}
+
+\subsubsection*{natürlicher Logarithmus}
+
+\[
+e^y = x 
+~~ \Rightarrow ~~
+y = \log_e x = \ln x
+\]
+
+\end{document}

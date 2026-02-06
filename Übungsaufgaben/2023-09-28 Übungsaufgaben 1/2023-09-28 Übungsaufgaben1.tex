@@ -1,0 +1,111 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{28.09.2023 -- Übungsaufgaben 1}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{1}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\begin{document}
+
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{(W) Aufgabe}
+Vereinfache folgende Ausdrücke:
+\begin{flalign*}
+~~\text{(a)}&\quad 7x^2\left(\frac{5}{7x}\right)^2 &
+\\[1.5ex]
+~~\text{(b)}&\quad \frac{(x^2y)y^{-1}}{x} &
+\\[1.3ex]
+~~\text{(c)}&\quad \frac{x^2y - y^3}{5x-5y} &
+\\[1.3ex]
+~~\text{(d)}&\quad \frac{-x}{1-x}-\frac{2x}{x^2-1} &
+\\[1.7ex]
+~~\text{(e)}&\quad 6b(2a - 3c) - 3a(4c + a + 4b) + (a+2c)(6c+ 3a) &
+\\[1.5ex]
+~~\text{(f)}&\quad \frac{x-2}{x^2} - \frac{1-3x}{x} + \frac{1}{4x^2} &
+\\[1.3ex]
+~~\text{(g)}&\quad \frac{y+1}{1-y}+\frac{y-1}{y+1}-\frac{2y}{1-y^2} &
+\\[1.3ex]
+~~\text{(h)}&\quad \frac{a^3bc}{a^2b^2\sqrt{c}} &
+\\[1.3ex]
+~~\text{(i)}&\quad \frac{\sqrt[3]{a^6}}{2a}&
+\\[1.3ex]
+~~\text{(j)}&\quad \frac{\left(5\ln x-2\ln xy + 4\ln y\right)\ln\frac{1}{y}}{\ln\frac{1}{x^3y^2}}&
+\\[1.3ex]
+~~\text{(k)}&\quad \ln(x+y)^2 + \ln(x-y)^2 - \ln(x^2-y^2)&
+\\
+\end{flalign*}
+
+\subsection{(W) Aufgabe}
+Multipliziere aus und vereinfache, wo möglich:
+\begin{flalign*}
+~~\text{(a)}&\quad (a + b + c)^2 &
+\\[1.3ex]
+~~\text{(b)}&\quad \left(\frac{1}{x}+x\right)^2 &
+\\[1.5ex]
+~~\text{(c)}&\quad (a + b)^3 &
+\\[1.3ex]
+~~\text{(d)}&\quad \frac{1}{2}\sqrt{x}\left(\frac{1}{x}+\frac{3}{x^{-\frac{1}{2}}}\right) &
+\\[1.3ex]
+~~\text{(e)}&\quad x^2y\left(\frac{2y}{x}-y^2\right)+\frac{1}{y^2x}\left(x^3y^5+2\right) - \left(2x + \frac{1}{xy}\right)\left(y^2+\frac{2}{y}\right) &
+\\
+\end{flalign*}
+
+\subsection{Aufgabe}
+$A$, $B$ und $C$ seinen Teilmengen der Menge $M$
+\begin{enumerate}
+\item Zeige mit Hilfe von VENN-Diagrammen:
+\begin{flalign*}
+\text{(i)}&\quad A \cup ( B \cap C ) = (A \cup B) \cap (A \cup C)&
+\\[1.3ex]
+\text{(ii)}&\quad A \cap ( B \cup C ) = (A \cap B) \cup (A \cap C)&
+\\[1.3ex]
+\text{(iii)}&\quad A \setminus ( B \cap C ) = (A \setminus B) \cup (A \setminus C)&
+\\[1.3ex]
+\text{(iv)}&\quad A \setminus ( B \cup C ) = (A \setminus B) \cap (A \setminus C)&
+\\
+\end{flalign*}
+\item Stelle folgende Ausdrücke vereinfacht dar:
+\begin{flalign*}
+\text{(i)}&\quad A \cup ( A \cap B ) &
+\\[1.3ex]
+\text{(ii)}&\quad A \cap ( A \cup B ) &
+\\[1.3ex]
+\text{(iii)}&\quad (A \setminus  B) \cap B &
+\\[1.3ex]
+\text{(iv)}&\quad (A \setminus B) \cup B &
+\\
+\end{flalign*}
+\item Zeigen Sie mit Hilfe von VENN-Diagrammen die Regeln von De Morgan für Mengen:
+\begin{flalign*}
+\text{(i)}&\quad \overline{A \cap B}_M = \overline{A}_M \cup \overline{B}_M &
+\\[1.3ex]
+\text{(ii)}&\quad \overline{A \cup B}_M = \overline{A}_M \cap \overline{B}_M &
+\\
+\end{flalign*}
+\end{enumerate}
+
+\subsection{(W) Aufgabe}
+
+Für die Arbeit in der Kommissionierung benötigen 4 Lagermitarbeiter im Augenblick 12,5 Stunden. Damit die Ware noch rechtzeitig verschickt werden kann, soll die Kommissionierung in Zukunft in 6 Stunden abgeschlossen sein. Wie viele Mitarbeiter sind hierfür nötig, wenn Sie mit der selben Stundenleistung arbeiten?
+
+\subsection{(W) Aufgabe}
+
+In einer Automatendreherei werden an 25 vollautomatischen Drehmaschinen in 24 Stunden 90000 Teile gefertig. Alle 25 Maschinen haben die selbe Leistung. Die Firma hat einen neuen Auftrag über 216000 Teile bekommen. Für diesen Auftrag stehen 12 Maschinen zur Verfügung. Wie lange sind diese Maschinen mit dem neuen Auftrag ausgelastet.
+\end{document}

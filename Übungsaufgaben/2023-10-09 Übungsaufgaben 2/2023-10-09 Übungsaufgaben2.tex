@@ -1,0 +1,233 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{08.10.2023 -- Übungsaufgaben 2}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{2}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\begin{document}
+
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Herr Reinhardt soll für seinen Kunden ein neues Teil produzieren. Er überlegt wie viele Produkte $P$ er produzieren kann mit der Anzahl $M$ an Maschinen und $A$ Mitarbeiter
+und welche Menge $E$ er als Einsatz an Ausgangsprodukte benötigt. Dabei berechnet er die dafür benötigte Kosten $K$ aus dem Einkauf des Ausgangsprodukts, der Leasingrate für die Maschine
+und den Arbeitslohn pro Woche:
+
+\begin{center}
+\begin{tabular}{lll||ll}
+$E$ & $M$ & $A$ & $P$ & $K$ \\
+\hhline{===|==}
+250kg & 1 & 1 & 300 & 3100,-\euro \\
+460kg & 1 & 2 (2-Schicht) & 550 & 5050,-\euro \\
+500kg & 2 & 1 & 600 & 5000,-\euro \\
+925kg & 2 & 2 (2-Schicht) & 1110 & 7510,-\euro \\
+1150kg & 3 & 2 (2-Schicht) & 1318 & 9278,-\euro \\
+1175kg & 3 & 3 (2-Schicht+1) & 1410 & 10442,-\euro \\
+1375kg & 3 & 4 (2x2-Schicht) & 1650 & 12302,-\euro \\
+\end{tabular}
+\end{center}
+
+Skizzieren Sie die Menge X der Tupel $(e,m,a)$ aus Einsatz Ausgangsprodukt, Anzahl Maschinen und Anzahl Mitarbeiter und die Menge Y der Tupel $(p, k)$ aus Anzahl der Produkte und 
+Kosten.
+
+Wir definieren die Abbildung $f$ als
+\begin{flalign*}
+f : X & \longrightarrow Y \\[0.5mm]
+(e,m,a) & \longmapsto (p,k)
+\end{flalign*}
+
+anhand der obigen Tabelle. Welche Eigenschaften hat diese Abbildung?
+
+Herr Reinhardt verhandelt mit seinem Kunden und erhält bis zu einer Stückzahl von insgesamt bis 500 Stück einen Preis von 9\euro{} pro Stück, bei einer Produktion von mehr als 500 und
+weniger als 1000 Stück einen Preis von 8,50\euro{} und bei einer Produktion von mehr als 1000 Stück einen Preis von 8,30\euro. 
+
+Wir definieren die Abbildung $g$ als
+\begin{flalign*}
+g : Y & \longrightarrow Z \\[0.5mm]
+(p,k) & \longmapsto g
+\end{flalign*}
+die jedem Tupel $(p,k)$ aus Anzahl der produzierten Produkte und der Kosten den Rohgewinn $g$ zuordnet, der sich berechnet als
+\[
+\text{Rohgewinn} = \text{erzeugte Produkte} \cdot \text{Preis} - \text{Kosten}
+\]
+Beschreiben Sie die Abbildung $g$ mit einer Skizze oder einer Tabelle. Welche Eigenschaften hat diese Abbildung?
+
+Um eine direkte Zuordnung zwischen dem erzielten Rohgewinn und dem Tupel $(e,m,a)$ aus Einsatz Ausgangsprodukt, Anzahl Maschinen und Anzahl Mitarbeiter zu erhalten, betrachtet 
+Herr Reinhardt die Abbildung $g\circ f$:
+\begin{flalign*}
+g\circ f : X & \longrightarrow Z \\[0.5mm]
+(e,m,a) & \longmapsto g
+\end{flalign*}
+
+Skizzieren Sie auch die Abbildung $g\circ f $. Welche Eigenschaften hat diese Abbildung? Wie viele Maschinen sollte Herr Reinhardt Ihrer Meinung nach leasen, wie viele Mitarbeiter benötigt er 
+und welchen Rohgewinn wird ervoraussichtlich in einer Woche erzielen? 
+
+\subsection{Aufgabe}
+
+Wenn $A$ und $B$ zwei Mengen sind und für jedes $a \in A$ gilt, dass auch $a \in B$ dann schreiben wir
+\begin{multiplechoice}
+\item $A \subset B$
+\item $A = B$
+\item $A \cap B$
+\end{multiplechoice}
+
+\subsection{Aufgabe}
+
+Die Abbildung
+\begin{flalign*}
+f : \mathbb{R}\setminus\{0\} & \longrightarrow \mathbb{R}\setminus\{0\} \\[0.5mm]
+x & \longmapsto \frac{1}{x}
+\end{flalign*}
+ist
+\begin{multiplechoice}
+\item injektiv, aber nicht surjektiv
+\item surjektiv, aber nicht injektiv
+\item bijektiv
+\item keine Abbildung
+\end{multiplechoice}
+Gibt es eine Umkehrabbildung? Falls ja, wie ist diese definiert?
+
+\subsection{Aufgabe}
+
+\renewcommand\arraystretch{1.7}
+
+Seien $X$ und $Y$ zwei Mengen und $f$ eine Abbildung
+\begin{flalign*}
+f : X & \longrightarrow Y \\[0.5mm]
+x & \longmapsto f(x)
+\end{flalign*}
+Sei $y \in Y$ ein beliebiges Element in $Y$ und $f^{-1}\left(\{y\}\right)$ das Urbild einer Untermenge von $Y$, die nur das Element $y$ enthält.
+Welche Aussagen gelten abhänging von den Eigenschaften der Abbildung:
+\begin{center}
+\begin{tabular}{r||c|c|c}
+& surjektiv & injektiv & bijektiv\\
+\hhline{=||=|=|=}
+$f^{-1}\left(\{y\}\right)$ ist leer & $\square$ & $\square$ & $\square$ \\
+\hline
+$f^{-1}\left(\{y\}\right)$ ist leer oder enthält genau ein Element & $\square$ & $\square$ & $\square$ \\
+\hline
+$f^{-1}\left(\{y\}\right)$ enthält immer genau ein Element & $\square$ & $\square$ & $\square$ \\
+\hline
+$f^{-1}\left(\{y\}\right)$ enthält immer mehr als ein Element & $\square$ & $\square$ & $\square$ \\
+\hline
+$f^{-1}\left(\{y\}\right)$ ist leer oder enthält ein oder mehr Elemente & $\square$ & $\square$ & $\square$ \\
+\hline
+$f^{-1}\left(\{y\}\right)$ enthält ein oder mehr Elemente & $\square$ & $\square$ & $\square$ \\
+\end{tabular}
+\end{center}
+
+\renewcommand\arraystretch{1}
+
+\subsection{Aufgabe}
+
+Wir hatten in der Vorlesung die beiden De-morgansche Gesetze behandelt. Zeige jeweils mit Hilfe eine Wahrheitstabelle, dass die beiden Ausdrücke equivalent sind:
+\begin{flalign*}
+~~\text{(i)}&\quad \lnot\,(a \lor b) \Leftrightarrow \lnot\,a\land\lnot\,b &
+\\[1.3ex]
+~~\text{(ii)}&\quad \lnot\,(a \land b) \Leftrightarrow \lnot\,a\lor\lnot\,b &
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Betrachten Sie folgende Wahrheitstabelle:
+\begin{center}
+\begin{tabular}{|c|c||c|}
+$a$ & $b$ & ?\\
+\hhline{|=|=||=|}
+$w$ & $w$ & $w$\\
+$f$ & $w$ & $f$\\
+$w$ & $f$ & $w$\\
+$f$ & $f$ & $w$\\
+\end{tabular}
+\end{center}
+welcher Ausdruck entspricht dieser Wahrheitstabelle?
+\begin{multiplechoice}
+\item $\lnot\,a\land b$
+\item $a\lor b$
+\item $a\lor\lnot\,b$
+\item $\lnot\,a\lor\lnot\,b$
+\end{multiplechoice}
+
+\subsection{Aufgabe}
+
+Welchen Denkfehler begeht der Hund?\qquad\qquad
+\includegraphics[scale=0.3,valign=t]{"cat-four-legs-logic-cartoon.jpg"}
+
+\subsection{Aufgabe}
+
+Vereinfachen Sie folgenden Ausdruck:
+\[
+\lnot\,(a \land b) \lor a
+\]
+
+\subsection{Aufgabe}
+
+Erstellen Sie eine Wahrheitstabelle für folgende Ausdrücke:
+\begin{flalign*}
+~~\text{(i)}&\quad (\lnot\,a \lor b) \land (\lnot\,b \lor a) &
+\\[1.3ex]
+~~\text{(ii)}&\quad (a \land b) \lor (\lnot\,a \land \lnot\,b) &
+\end{flalign*}
+Was fällt bei diesem Ergebnis aus? Versuchen Sie Ihre Beobachtung zu begründen.
+
+\subsection{(K) Aufgabe}
+
+Als Jugendlicher habe ich häufig ICs mit Logik-Elementen für Schaltungen verwendet (74er-Baureihe). Hier gab es zwar ICs für alle logische Verknüpfungen, die wir bereits kennengelernt haben,
+dennoch wurden meistens nur ICs mit NAND-Gattern verwendet:
+\begin{center}
+\begin{tabular}{cc}
+NAND\,: $a\uparrow b := \lnot\,(a \land b)$ \quad\qquad&\quad\qquad
+\begin{tabular}{|c|c||c|}
+$a$ & $b$ & $a\uparrow b$\\
+\hhline{|=|=||=|}
+$w$ & $w$ & $f$\\
+$f$ & $w$ & $w$\\
+$w$ & $f$ & $w$\\
+$f$ & $f$ & $w$\\
+\end{tabular}
+\end{tabular}
+\end{center}
+Zum Beispiel kann die Negation durch die Verknüpfung $\uparrow$ dargestellt werden als:
+\[
+\lnot\,a \Leftrightarrow a \uparrow a
+\]
+Zeigen Sie wie man mit nur der Verknüpfung $\uparrow$ die Aussagen $a$ und $b$ so zu einem Ausdruck verbinden kann, dass sich die selbe Wahrheitstabllen ergeben wie
+\begin{flalign*}
+~~\text{(i)}&\quad a \lor b &
+\\[1.3ex]
+~~\text{(ii)}&\quad a \land b &
+\\[1.5ex]
+\end{flalign*}
+
+\end{document}

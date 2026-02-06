@@ -1,0 +1,251 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{siunitx}  
+\usepackage[export]{adjustbox}
+\usepackage{arydshln}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{Lerninhalte}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+\DeclareMathOperator{\e}{\mathrm{e}}
+\begin{document}
+\small
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\renewcommand\arraystretch{2.2}
+
+\subsection*{Grundlagen}
+(Anm: siehe auch Merkblatt "Wiederholung Grundlagen" im Ilias)
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die grundlegenden Rechenregeln der reellen Zahlen ($\mathbb{R}$) für die Addition und die Multiplikation.
+\item Ich kann mit Brüchen rechnen, Terme mit Brüchen addieren und multiplizieren und entsprechend vereinfachen bzw. kürzen.
+\item Ich kenne die Potenzrechenregeln, kann diese anwenden und entsprechende Terme mit Potenzen vereinfachen
+\item Ich kenne die Logarithmus-Rechenregeln und kann Terme mit Logarithmus entsprechend umformen und vereinfachen.
+\end{itemize}
+
+\subsection*{Mengen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition einer Menge und weiß, wie Mengen dargestellt werden können.
+\item Ich kenne verschiedene Verknüpfungen von Mengen (Durchschnitt, Vereinigung, Differenz und Komplement) und kann diese anwenden.
+\item Ich kenne die Definition des kartesischen Produktes von Mengen
+\end{itemize}
+
+\subsection*{Abbildungen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Eigenschaften einer Abbildung und die Definition des Bildes und des Urbildes.
+\item Ich kann entscheiden, ob eine Abbildung injektiv, surjektiv, bijektiv oder weder surjektiv noch injektiv ist.
+\item Ich kenne die Definition der Umkehrabbildung und die Bedigung dafür, dass eine Abbildung umkehrbar ist.
+\item Ich kenne die Definition der Verkettung zweier Abbildungen.
+\end{itemize}
+
+\subsection*{Aussagen und Aussageformen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition einer mathematischen Aussage.
+\item Ich kenne die Negation, die Kunjunktion und die Disjunktion und kann Verknüpfungen von Aussagen als Wahrheitstabellen darstellen.
+\item Ich kann Verknüpfungen von Aussagen vereinfachen bzw. umformen.
+\item Ich kenne die Implikation und die Äquivalenz von Aussagen.
+\item Ich kenne Aussageformen und die Bedeutung der Definitionsmenge und der Lösungsmenge.
+\end{itemize}
+
+\newpage
+\subsection*{Gleichungen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die zulässigen Äquivalenzumformungen für Gleichungen und kann Gleichungen entsprechend umformen.
+\item Ich kenne den Satz vom Nullprodukt.
+\item Ich kann lineare und quadratische Gleichungen lösen und die Lösung darstellen.
+\item Ich kann Potenzgleichungen und Exponentialgleichungen lösen und die Lösung darstellen.
+\item 
+\end{itemize}
+
+\subsection*{Ungleichungen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Äquivalenzumformungen von Ungleichungen und weiß, was dabei zu beachten ist.
+\item Ich kann Ungleichungen lösen und die Lösungsmenge darstellen.
+\item Ich verstehe die Darstellung von Intervallen und kann Intervalle entsprechend angeben.
+\item Ich kenne die Definition der Betragsfunktion.
+\item Ich kann Gleichungen und Ungleichungen, die den Betrag enthalten, entsprechend lösen und die Lösungsmenge darstellen.
+\end{itemize}
+
+\subsection*{Lineare Gleichungssysteme}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kann lineare Gleichungssysteme erkennen.
+\item Ich verstehe die erweiterte Matrix-Schreibweise eines linearen Gleichungssystems und kann ein lineares Gleichungssystem in und von der Matrix-Schreibweise umwandeln.
+\item Ich weiß, dass ein lineares Gleichungssystem verschieden viele Lösungen haben kann.
+\item Ich kann ein lineares Gleichungssystem mit dem Gauss-Algorithmus auf Zeilen-Stufen-Form bringen und erkennen, ob und wie viele Lösungen ein lineares Gleichungssystem hat.
+\item Ich kann von der Zeilen-Stufen-Form den Rang des homogenen Gleichungssystems und den Rang des inhomogenen Gleichungssystems ermitteln.
+\item Ich kenne den Zusammenhang zwischen der Lösbarkeit eines linearen Gleichungssystem, dem Rang des homogenen und den Rang des inhomogenen Gleichungssystems.
+\item Wenn ein lineares Gleichungssystem eine eindeutige Lösung hat, kann ich diese ermitteln und darstellen.
+\item Wenn ein lineares Gleichungssystem unendlich viele Lösungen hat, kann ich diese ermitteln und in der Parameter-Form darstellen.
+\end{itemize}
+
+\newpage
+\subsection*{Vektorraum und Vektoren}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition eines Vektorraums und die Vektoraddition und Skalarmultiplikation als Abbildungen im Vektorraum.
+\item Ich kann für Vektoren aus dem $\mathbb{R}^n$ Vekotraddition und Skalarmultiplikation berechnen.
+\item Ich kenne die Definition eines Untervektorraums.
+\item Ich kann eine Linearkombination mehrerer Vektor berechnen.
+\item Ich kenne die Definition der Linearen Hülle von vorgegebenen Vektoren.
+\item Ich weiß was lineare Unabhängigkeit von Vektoren bedeutet und ich kann prüfen, ob vorgegebene Vektoren linear unabhängig sind.
+\item Ich kenne den Begriff der Basis und der Dimension eines Vektorraums.
+\item Ich kenne das Standard-Skalarprodukt im $\mathbb{R}^n$ und kann es berechnen.
+\item Ich kann den Betrag eines Vektors und den Winkel zwischen zwei Vektoren berechnen.
+\end{itemize}
+
+\subsection*{Matrix}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition einer Matrix.
+\item Ich kann eine $m\times n$\,-Matrix auf einen Vektor im $\mathbb{R}^n$ anwenden.
+\item Ich kann zwei geeignete Matrizen addieren und subtrahieren und eine Matrix mit einem Skalar multiplizieren und kenne die Rechnenregeln für diese Operationen.
+\item Ich kann zwei geeignete Matrizen miteinander multiplizieren und kenne die Rechenregeln für die Matrizenmultiplikation.
+\item Ich kann aus einer vorgegebenen Matrix die transponierte Matrix ermitteln.
+\item Ich kenne die Definitionen für eine symmetrische Matrix, Diagonalmatrix, obere und untere Diagonalmatrix und die Einheitsmatrix.
+\item Ich kann die Determinante einer $2\times 2$\,-Matrix und einer $3\times 3$\,-Matrix berechnen. 
+\item Ich kenne die Definition der inversen Matrix.
+\item Ich kann anhand der Determinante ermitteln, ob eine Matrix invertierbar ist.
+\item Ich kann das Inverse einer vorgegebenen Matrix bestimmen, sofern es existiert.
+\item Ich kann Anwendungsaufgaben entsprechend interpretieren und in eine geeignete Matrix-Darstellung überführen.
+\item Ich kenne den Zusammenhang zwischen linearen Abbildungen und den zugehörigen Matrizen im Allgemeinen und für Verkettungen und inversen Abbildungen im Speziellen.
+\end{itemize}
+
+\newpage
+\subsection*{Folgen und Reihen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die explizite und die rekursive Definition von Folgen.
+\item Ich kenne die artihmetrische und die geometrische Folge und kann entsprechend den Wert eines vorgegebenen Folgengliedes ermitteln.
+\item Ich kenne das Konvergenzkriterium für Folgen und die Definition des Grenzwertes einer Folge.
+\item Ich kenne die Rechenregeln für Grenzwerte von Folgen und kann der Grenzwert einer vorgegebenen Folge entsprechend auf bekannte Grenzwerte zurückführen.
+\item Ich kenne die Definition des uneigentlichen Grenzwertes einer Folge.
+\item Ich kenne die Definition einer Reihe und das Konvergenzkriterium für Reihen und die Definition des Grenzwertes einer Reihe.
+\item Ich kenne das Kriterium für die Konvergenz der geometrischen Reihe und kann deren Grenzwert berechnen, sofern er existiert.
+\end{itemize}
+
+\subsection*{Fakultät und Binomialkoeffizient}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition der Fakultät und kann diese berechnen.
+\item Ich kenne die Definition des Binomialkoeffizienten und kann diesen berechnen.
+\item Ich kenne den binomischen Lehrsatz und kann diesen Anwenden.
+\end{itemize}
+
+\subsection*{Funktionen einer Variablen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition einer reelen Funktion und kann diese als Graph darstellen.
+\item Ich kenne den Begriff der Monotonie einer reelen Funktion.
+\item Ich kenne die Definition des Grenzwertes einer reelen Funktion und die Definition des rechtsseitigen und linksseitigen Grenzwertes.
+\item Ich kenne die Rechenregeln für den Grenzwerte von reelen Funktionen.
+\item Ich kenne die Definition der Stetigkeit einer reelen Funktion
+\item Ich kann überprüfen ob eine reelle Funktion an einer Definitionslücke eine hebbare Unstetigkeit hat.
+\item Ich kenne die Definition des Differenzenquotienten einer reelen Funktion und die Ableitung als Grenzwert des Differenzenquotionen für $x\rightarrow x_0$.
+\item Ich kenne den Begriff der Differenzierbarkeit, die Ableitungsregeln für rellen Funktionen und kann entsprechend Ableitung erste und höherer Ordnung bilden.
+\item Ich kenne Polynomfunktionen und rationale Funktionen und deren Verhalten.
+\item Ich kenne die Exponentialfunktion, deren Verhalten und deren Ableitung.
+\item Ich kenne die Definition der Umkehrfunktion.
+\item Ich kenne den natürlichen Logarithmus, dessen Verhalten und dessen Ableitung.
+\item Ich kenne die notwendige und die hinreichende Bedingung für ein lokales Maximum bzw.\ ein lokaes Minimum.
+\item Ich kann Bereiche der Monotonie einer reelen Funktion anhand der zweiten Ableitung angeben.
+\item Ich kann das Verhalten für $x\rightarrow\infty$ und $x\rightarrow -\infty$ verschiedener Funktionen ermitteln und beschreiben.
+\item Ich kenne die Kostenfunktion, Erlösfunktion und die Gewinnfunktion und kann diese anhand einer Aufgabenstellung ermitteln.
+\item Ich kenne den Begriff der Grenzkosten und kann lokale Extremwerte der Gewinnfunktion ermitteln.
+\item Ich kenne den Begriff der Elastizität und kann die Elastizität einer vorgegebenen Funktion an der Stelle $x$ ermitteln.
+\end{itemize}
+
+\subsection*{Funktionen mehrerer Variablen}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die Definition einer reelen Funktion von $n$ Variablen.
+\item Ich kenne den Begriff der ersten partiellen Ableitung nach $x_i$ und kann diese für alle $x_i$ bilden.
+\item Ich kenne partielle Ableitungen höherer Ordnung und kann diese entsprechend bilden.
+\item Ich kenne die Definition des Gradienten einer reelen Funktion.
+\item Ich kenne die Definition der Hesse-Matrix einer reelen Funktion.
+\item Ich kenne die notwendige Bedingung für einen lokalen Extremwert und kann mögliche Stellen lokaler Extremwerte entsprechend ermitteln.
+\item Ich kenne die hinreichende Bedingung für ein lokales Maximum bzw.\ ein lokales Minimum und kann diese für zwei Variablen überprüfen.
+\item Ich kann ein lokales Minimum bzw.\ lokales Maximum einer reelen Funktion mit $n$ Variablen unter Berück\-sichtigung einer Nebenbedingung ermitteln
+durch Varibalensubstitution oder durch Lagrange-Multiplikatoren.
+\end{itemize}
+
+\subsection*{Integration}
+\vspace{0.3cm}
+
+\setlist{nolistsep}
+\begin{itemize}[label={--}]
+\itemsep0.2em 
+\item Ich kenne die grundlegenden Eigenschaften des Integrals.
+\item Ich kenne die Definition der Stammfunktion einer reellen Funktion und kann überprüfen, ob eine Funktion die Stammfunktion einer vorgegebenen Funktion ist.
+\item Ich kenne den ersten und zweiten Hauptsatz der Differential- und Integralrechnung.
+\item Ich kann anhand der Integrationsregeln und Integrationstabellen die Stammfunktion einer vorgegebenen Funktion ermitteln.
+\item Ich kann ein bestimmtes Integral auf Basis der Stammfunktion berechnen.
+\item Ich kenne die Definition von uneigentlichen Integralen und kann diese ermitteln.
+\end{itemize}
+
+\end{document}

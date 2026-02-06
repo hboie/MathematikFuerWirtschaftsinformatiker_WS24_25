@@ -1,0 +1,260 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1.3cm, right=1.3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{scalerel}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{Wichtige Symbole}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\begin{document}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\renewcommand\arraystretch{1.7}
+\setlength{\headsep}{4mm}
+
+\subsubsection*{Mengen}
+
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$a \in A$ & $a$ ist Element der Menge $A$\\
+\hline
+$a \notin A$ & $a$ ist nicht Element der Menge $A$\\
+\hline
+$A \subset B$ & $A$ ist Teilmenge von $B$\\
+\hline
+$A \subsetneq B$ & $A$ ist echte Teilmenge von $B$\\
+\hline
+$A \cup B$ &  Vereinigung von $A$ und $B$\\
+\hline
+$A \cap B$ &  Durchschnitt von $A$ und $B$\\
+\hline
+$A \setminus B$ & Differenz von $A$ und $B$\\
+\hline
+$\overline{A}_B$ & Komplement der Menge $A$ bezogen auf $B$\\
+\hline
+$\mathcal{P}(A)$ & Potenzmenge der Menge $A$\\
+\hline
+$A \times B$ & kartesisches Produkt der Mengen $A$ und $B$\\
+\hline
+\end{tabular}
+\vspace{-.2cm}
+
+\subsubsection*{Zahlenmengen}
+
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$\mathbb{N}$ & natürliche Zahlen\\
+\hline
+$\mathbb{Z}$ & ganze Zahlen\\
+\hline
+$\mathbb{Q}$ & rationale Zahlen\\
+\hline
+$\mathbb{R}$ & reelle Zahlen\\
+\hline
+$\mathbb{C}$ & komplexe Zahlen\\
+\hline
+$X^n$ & Menge der $n$-Tuple aus Elementen der Menge $X$ (z.B.\ $\mathbb{R}^2$, $\mathbb{R}^3$, \dots)\\
+\hline
+\end{tabular}
+\vspace{-.2cm}
+
+\subsubsection*{Abbildungen}
+
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$f : X \longrightarrow Y$ & die Abbildung $f$ bildet die Menge $X$ in die Menge $Y$ ab\\
+\hline
+$f : x \longmapsto f(x)$ & die Abbildung $f$ bildet das Element $x$ auf das Element $f(x)$ ab\\
+\hline
+$id_A$ & Identität auf $A$\\
+\hline
+$g \circ f$ & Verkettung der Abbildungen $f$ und $g$, $\left(g \circ f\right)(x)=g\left(f(x)\right)$\\
+\hline
+$f^{-1}$ & Umkehrabbildung von $f$\\
+\hline
+\end{tabular}
+\vspace{-.2cm}
+
+\subsubsection*{Aussagenlogik}
+
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$\lnot\, a$ & Negation von $a$\\
+\hline
+$a \land b$ & $a$ und $b$ (Konjunktion) \\
+\hline
+$a \lor b$ & $a$ oder $b$ (oder beide) (Disjunktion) \\
+\hline
+$\forall x$ & für alle Elemente $x$\\
+\hline
+$\exists\, x$ & es existiert mindestens ein Element $x$\\
+\hline
+$a \Rightarrow b$ & aus $a$ folgt $b$ (Implikation)\\
+\hline
+$a \Leftrightarrow b$ & $a$ ist äquivalent zu $b$ (Äquivalenz)\\
+\hline
+\end{tabular}
+\vspace{-.2cm}
+
+\subsubsection*{Bereiche}
+
+\begin{tabular}{|C{2.6cm}|C{2.6cm}|L{10.95cm}|}
+\hline
+$(a,b)$ & $]\,a,b\,[$ & $\left\{x\,|\, a<x<b\right\}$\\[0.3ex]
+\hline
+$[\,a,b\,]$ & $[\,a,b\,]$ & $\left\{x\,|\, a\le x\le b\right\}$\\[0.3ex]
+\hline
+$[\,a,b)$ & $[\,a,b\,[$ & $\left\{x\,|\, a\le x<b\right\}$\\[0.3ex]
+\hline
+$(a,b\,]$ & $]\,a,b\,]$ & $\left\{x\,|\, a<x\le b\right\}$\\[0.3ex]
+\hline
+$(a,\infty)$ & $]\,a,\infty\,[$ & $\left\{x\,|\, x>a\right\}$\\[0.3ex]
+\hline
+$[\,a,\infty)$ & $[\,a,\infty\,[$ & $\left\{x\,|\, x\ge a\right\}$\\[0.3ex]
+\hline
+$(\infty,b)$ & $]\,\infty,b\,[$ & $\left\{x\,|\, x<b\right\}$\\[0.3ex]
+\hline
+$(\infty,b\,]$ & $]\,\infty,b\,]$ & $\left\{x\,|\, x\le b\right\}$\\[0.3ex]
+\hline
+\end{tabular}
+\vspace{-.2cm}
+
+\subsubsection*{Vektoren und Matrizen}
+
+\renewcommand\arraystretch{1.6}
+\begin{tabular}{|C{4.1cm}|L{12.5cm}|}
+\hline
+\rule{0cm}{0.8cm}$\text{span}\left(v_1, v_2, \dots, v_n\right)$ & \makecell[l]{Lineare Hülle, Erzeugnis bzw. aufgespannter Raum\\ der Vektoren $v_1$, $v_2$,\dots, $v_n$}\\[1.5ex]
+\hline
+$\text{dim}\left(V\right)$ & Dimension des Vektorraums $V$\\[.3ex]
+\hline
+$\langle v,w\rangle$ & Skalarprodukt der Vektoren $v$ und $w$\\[.3ex]
+\hline
+$||v||$ & Betrag des Vektors $v$\\[.3ex]
+\hline
+\rule{0cm}{0.6cm}$A=\left(a_{ij}\right)_{i=1\dots m\atop j=1\dots n}$ & $m\times n$-Matix $A$\\[.7ex]
+\hline
+$A\cdot\vec{x}$ & Matix $A$ angewendet auf den Vektor $\vec{x}\in\mathbb{R}^n$\\[.3ex]
+\hline
+$A\cdot B$ & Matrix-Produkt der Matizen $A$ und $B$\\[.3ex]
+\hline
+$A^T$ & Transponierte Matrix der Matrix $A$\\[.3ex]
+\hline
+$A^{-1}$ & Inverse Matrix der Matrix $A$\\[.3ex]
+\hline
+$|A|\text{\ \ \small bzw.\ \ }\text{det}\left(A\right)$ & Determinante der Matrix $A$\\[.3ex]
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+\vspace{-.2cm}
+
+\subsubsection*{Folgen und Reihen}
+
+\renewcommand\arraystretch{1.8}
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$\left(a_n\right)_{n\in D}$ & Folge der Folgenglieder $a_n$ mit $n\in D$\\[.7ex]
+\hline
+$\left(a_n\right)_{n\in\mathbb{N}}$ & Folge der Folgenglieder $a_n$ mit $n\in\mathbb{N}$\\[.7ex]
+\hline
+$\lim\limits_{n\rightarrow\infty} \left(a_n\right)_{n\in\mathbb{N}}$ & Grenzwert der Folge $\left(a_n\right)_{n\in D}$ für $n$ gegen $\infty$\\[1.1ex]
+\hline
+\rule{0cm}{0.7cm}$\sum\limits_{n=0}^\infty \left(a_n\right)$ & Reihe der Glieder $a_n$ mit $n\in\mathbb{N}$\\[1.1ex]
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+\vspace{-.2cm}
+
+\subsubsection*{Grenzwerte von Funktionen}
+
+\renewcommand\arraystretch{2}
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$\lim\limits_{x\rightarrow x_0} f(x)$ & Grenzwert von $f(x)$ für $x$ gegen $x_0$\\[1.1ex]
+\hline
+$\lim\limits_{x\rightarrow x_0\scaleobj{0.8}{+0}} f(x)$ & rechtsseitiger Grenzwert von $f(x)$ für $x$ gegen $x_0$ mit $x>x_0$\\[1.1ex]
+\hline
+$\lim\limits_{x\rightarrow x_0\scaleobj{0.8}{-0}} f(x)$ & linksseitiger Grenzwert von $f(x)$ für $x$ gegen $x_0$ mit $x<x_0$\\[1.1ex]
+\hline
+$\lim\limits_{x\rightarrow\infty} f(x)$ & Verhalten der Funktion $f(x)$ für $x$ gegen $\infty$\\[1.1ex]
+\hline
+$\lim\limits_{x\rightarrow -\infty} f(x)$ & Verhalten der Funktion $f(x)$ für $x$ gegen $-\infty$\\[1.1ex]
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+\vspace{-.2cm}
+
+\subsubsection*{Ableitung}
+
+\renewcommand\arraystretch{2.2}
+\begin{tabular}{|C{5cm}|L{11.6cm}|}
+\hline
+$f' (x) = \dfrac{d}{dx}f(x)$ & Ableitung der Funktion $f$ an der Stelle $x$\\[1ex]
+\hline
+$f'' (x) = \dfrac{d^2}{d^2x}f(x)$ & zweite Ableitung der Funktion $f$ an der Stelle $x$\\[1ex]
+\hline
+$\dfrac{\partial}{\partial x_i}f(x_1,x_2,\dots,x_n)$ & \makecell[l]{erste partielle Ableitung der Funktion $f$ nach $x_i$ \\ an der Stelle $(x_1,x_2,\dots,x_n)$}\\[1ex]
+\hline
+$\dfrac{\partial^2}{\partial x_j\partial x_i}f(x_1,x_2,\dots,x_n)$ & \makecell[l]{zweite partielle Ableitung der Funktion $f$ zunächst nach $x_i$ \\ dann nach $x_j$ an der Stelle $(x_1,x_2,\dots,x_n)$}\\[1ex]
+\hline
+$\nabla f(x_1,x_2,\dots,x_n)$ & Grandient der Funktion $f$ an der Stelle $(x_1,x_2,\dots,x_n)$\\[1ex]
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+\vspace{-.2cm}
+
+\subsubsection*{Integralrechnung}
+
+\renewcommand\arraystretch{2.2}
+\begin{tabular}{|C{5cm}|L{11.6cm}|}
+\hline
+$\int\limits_a^b f(x)\,dx$ & bestimmtes Integral der Funktion $f$ von $a$ nach $b$\\[1ex]
+\hline
+$\scaleobj{1.3}{\int} f(x)\,dx$ & unbestimmtes Integral der Funktion $f$\\[1ex]
+\hline
+$\int\limits_a^\infty f(x)\,dx$ & uneigentliches Integral der Funktion $f$ von $a$ bis $\infty$\\[1ex]
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+\vspace{-.2cm}
+
+\subsubsection*{ausgewählte griechische Buchstaben}
+
+\renewcommand\arraystretch{1.4}
+\begin{tabular}{|C{2.6cm}|L{14cm}|}
+\hline
+$\alpha$ & Alpha\\
+\hline
+$\beta$ & Beta\\
+\hline
+$\gamma$ & Gamma\\
+\hline
+$\delta$ & Delta\\
+\hline
+$\varepsilon$ & Epsilon\\
+\hline
+$\varphi$ & Phi\\
+\hline
+$\omega$ & Omega\\
+\hline
+$\lambda$ & Lambda\\
+\hline
+\end{tabular}
+\renewcommand\arraystretch{1}
+
+\end{document}

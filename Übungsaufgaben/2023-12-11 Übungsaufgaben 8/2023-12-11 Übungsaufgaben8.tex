@@ -1,0 +1,203 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{siunitx}  
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{11.12.2023 -- Übungsaufgaben 8}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{8}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\DeclareMathOperator{\e}{\mathrm{e}}
+
+\begin{document}
+
+\sisetup{locale = DE}  
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Prüfen Sie, ob folgende Aussagen richtig oder falsch sind:
+\renewcommand\arraystretch{1.3}
+\begin{center}
+\begin{tabular}{l||c|c|c}
+& richtig & falsch\\
+\hhline{=||=|=|}
+Jedes Polynom ist für alle $x\in\mathbb{R}$ stetig und differenzierbar & $\square$ & $\square$  \\
+\hline
+Es gibt keine Funktion für die gilt $f'(x)=f(x)$ & $\square$ & $\square$  \\
+\hline
+Die Funktion $\ln(x)$ ist die Umkehrfunktion der Funktion $\e^x$ & $\square$ & $\square$  \\
+\hline
+Ist eine Funktion an der Stelle $x_0$ stetig, so ist sie auch differenzierbar & $\square$ & $\square$  \\
+\hline
+Wenn  $f'(x_0)=0$ und $f''(x_0)>0$, dann hat $f$ an der Stelle $x_0$ ein Maximum & $\square$ & $\square$  \\
+\hline
+\end{tabular}
+\end{center}
+\renewcommand\arraystretch{1}
+
+\subsection{Aufgabe}
+
+Bestimmen Sie die ersten beiden Ableitungen $f'(x)$ und $f''(x)$ für
+\begin{flalign*}
+~~\text{(a)}&\quad f(x)=2x^5-12x^3-5x^2+20x-35&
+\\[1.3ex]
+~~\text{(b)}&\quad f(x)=\frac{1}{3x+3}&
+\\[1.5ex]
+~~\text{(c)}&\quad f(x)=x^3\cdot\e^x &
+\\[1.5ex]
+~~\text{(d)}&\quad f(x)=\e^{x^3-5x+3} &
+\\[2ex]
+~~\text{(e)}&\quad f(x)=\ln(3x^2-6) &
+\\[1.5ex]
+~~\text{(f)}&\quad f(x)=x\cdot\sqrt{x-1} &
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Bestimmen Sie die ersten Ableitungen $f'(x)$ für
+\begin{flalign*}
+~~\text{(a)}&\quad f(x)=\frac{2x^3 + 3x - 5}{x^2-2x}&
+\\[1.8ex]
+~~\text{(b)}&\quad f(x)=\frac{\e^x}{\sqrt{x^2-2x+5}}&
+\\[1.8ex]
+~~\text{(c)}&\quad f(x)=\ln\left(\frac{x^3-2}{\sqrt{x}}\right)&
+\end{flalign*}
+
+\newpage 
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Funktion 
+\begin{flalign*}
+f : D & \longrightarrow \mathbb{R} \\[0.5mm]
+x & \longmapsto f(x)=x^3-4x ^2-3x
+\end{flalign*}
+\begin{enumerate}
+\item Geben Sie den Definitionsbereich $D$ an
+\item Bestimmen Sie die Nullstellen von $f$
+\item Untersuchen Sie $f$ auf Extremwerte
+\item Bestimmen Sie die Bereiche monotonen Verhaltens von $f$
+\item Bestimmen Sie das Verhalten von $f$ für $x\rightarrow\infty$ und $x\rightarrow -\infty$
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Funktion 
+\begin{flalign*}
+f : D & \longrightarrow \mathbb{R} \\[0.5mm]
+x & \longmapsto f(x)=\frac{x^3}{(x-1)^2}
+\end{flalign*}
+\begin{enumerate}
+\item Geben Sie den Definitionsbereich $D$ an
+\item Bestimmen Sie die Nullstellen von $f$
+\item Untersuchen Sie $f$ auf Extremwerte
+\item Bestimmen Sie das Verhalten von $f$ für $x\rightarrow\infty$ und $x\rightarrow -\infty$
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Bei einem Fittness-Studio kostet die Mitgliedschaft $56\euro$ im Monat. Das Fittnes-Studio hat aktuell $3000$ Abonnenten und hat damit Einnahmen von $168000\euro$ im Monat:
+\[
+K_0 = 3000 \qquad\qquad p_0 = 56 \qquad\qquad E_0=K_0\cdot p_0 = 168000
+\]
+Der Manager stellt fest, wenn er den Beitrag um $1\euro$ reduziert, kann er $100$ neue Abonnenten werben. Er fragt sich, um wie viel er wohl den Mitgliedsbeitrag senken muss,
+um maximale Einnahmen zu erhalten und geht dabei davon aus, dass er $100\cdot x$ neue Abonnenten gewinnen kann, wenn er den Beitrag um $x\,\euro$ senkt:
+\[
+K(x) = 3000 + 100\cdot x \qquad\qquad p(x) = 56-x
+\]
+Bei welchem Mitgliedsbeitrag werden die Einnahmen maximal?
+
+\subsection{Aufgabe}
+
+Ein Unternehmen verkauft von einem Produkt die Menge $x$ am Tag. Hierbei wird ein Preis $p(x)$ am Markt erzielt von:
+\[
+p(x)=145 - 0.8\cdot x
+\] 
+Die Kosten für die Herstellung von $x$ dieser Produkte am Tag setzen sich zusammen aus Fixkosten, die unabhängig von der Menge der produzierten Produkte sind:
+\[
+K_f = 550
+\]
+und variablen Kosten pro Stück von
+\[
+K_v = 85 - 0.3\cdot x
+\]
+Somit ergeben sich die gesamten Kosten für $x$ Produkte am Tag zu:
+\[
+K(x)=K_f + K_v\cdot x
+\]
+\begin{enumerate}
+\item Bestimmen Sie die Erlösfunktion $E(x)$
+\item Bestimmen Sie die Kostenfunktion $K(x)$ und die Grenzkostenfunktion
+\item In einer einfachen Betrachtung ergibt sich der Gewinn als $G(x)=E(x)-K(x)$.\\ Bestimmen Sie die Gewinnfunktion $G(x)$.
+\item Bei welcher Stückzahl $x$ wird der Gewinn maximal?
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Funktion 
+\begin{flalign*}
+f : D & \longrightarrow \mathbb{R} \\[0.5mm]
+x & \longmapsto f(x)=\left\{\begin{array}{ll} x^2+1, & x\ge 0 \\ -\frac{1}{10}x^2+1, & x<0\end{array}\right.
+\end{flalign*}
+Prüfen Sie ob
+\begin{enumerate}
+\item $f$ an der Stelle $x_0=0$ stetig ist
+\item $f$ an der Stelle $x_0=0$ differenzierbar ist
+\end{enumerate}
+Hinweis: Beachten Sie hierbei, dass der Grenzwert
+\[
+\lim_{x\rightarrow x_0} f(x) = a
+\]
+genau dann existiert und gleich $a$ ist, wenn der linksseitige und der rechtsseitige Grenzwert exisitieren und beide gleich $a$ sind:
+\[
+\lim_{x\rightarrow x_0+0} f(x) = a \qquad\land\qquad \lim_{x\rightarrow x_0-0} f(x) = a
+\]
+
+\subsection{(K) Aufgabe}
+
+Vereinfachen Sie zunächst den Ausdruck:
+\[
+(a - b)\cdot(a^2 + ab + b^2)
+\]
+Nun betrachten wir die Funktion 
+\begin{flalign*}
+f : \mathbb{R} & \longrightarrow \mathbb{R} \\[0.5mm]
+x & \longmapsto f(x)=x^3
+\end{flalign*}
+Bestimmen Sie nun mit Hilfe der Definition der Ableitung an der Stelle $x_0$
+\[
+f'(x_0) = \lim_{x\rightarrow x_0} \frac{f(x)-f(x_0)}{x-x_0}
+\]
+die Ableitung an der Srelle $x_0$ ohne dabei die bekannte Ableitungsregel für Potenzen zu verwenden. 
+
+\end{document}

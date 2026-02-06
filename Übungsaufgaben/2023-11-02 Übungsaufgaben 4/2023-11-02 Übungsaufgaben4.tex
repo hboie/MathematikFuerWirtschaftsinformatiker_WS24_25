@@ -1,0 +1,143 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{mathtools}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{02.11.2023 -- Übungsaufgaben 4}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{4}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\begin{document}
+
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Stellen Sie folgendes Gleichungssystem in der Matrix-Darstellung dar, lösen Sie das Gleichungssystem mit dem Gauß-Algorithmus und geben Sie die Lösungsmenge an:
+
+~~(a)
+\begin{minipage}{0.8\textwidth}
+\begin{alignat*}{4}
+  &x_1& \,+\, 2&x_2& \,+\, 3&x_3& &= 9\\
+2&x_1& \,+\, 3&x_2& \,+\, 8&x_3& &= 16\\
+  &x_1& \,+\, 4&x_2& \,+\, 2&x_3& &= 16
+\end{alignat*}
+\end{minipage}
+
+~~(b)
+\begin{minipage}{0.8\textwidth}
+\begin{alignat*}{5}
+  &x_1& \,-\,   &x_2&           &      &         &      & &= 4\\
+  &      &           &x_2& \,-\, 2&x_3&         &      & &= 1\\
+  &x_1&           &      & \,+\, &x_3&  \,-\, &x_4& &= 0\\
+  &      &           &x_2& \,-\, 2&x_3& \,+\,&x_4& &= 0\\
+\end{alignat*}
+\end{minipage}
+
+~~(c)
+\begin{minipage}{0.8\textwidth}
+\begin{alignat*}{4}
+2&x_1& \,-\,      &x_2& \,+\,  &x_3& &= 3\\
+-\,&x_1& \,+\, 2&x_2& \,-\, 3&x_3& &= 0\\
+5&x_1& \,-\,     &x_2&            &     & &= 9
+\end{alignat*}
+\end{minipage}
+
+\subsection{Aufgabe}
+
+Stellen Sie folgendes Gleichungssystem in der Matrix-Darstellung dar, lösen Sie das Gleichungssystem mit dem Gauß-Algorithmus geben Sie den Rang $rg(A)$ und $rg(A|b)$ an und die Lösungsmenge
+
+~~(a)
+\begin{minipage}{0.8\textwidth}
+\begin{alignat*}{5}
+  &x_1& \,+\,   &x_2& \,+\,   &x_3& \,+\,   &x_4& &= 1\\
+  &x_1& \,+\, 3&x_2&           &       &  \,+\,4&x_4& &= 2\\
+6&x_1& \,+\,   &x_2& \,+\, 4&x_3& \,+\, 3&x_4& &= 4
+\end{alignat*}
+\end{minipage}
+
+~~(b)
+\begin{minipage}{0.8\textwidth}
+\begin{alignat*}{5}
+   2&x_1& \,+\, 3&x_2& \,+\, &x_3& \,+\,   &x_4& &= 1\\
+-\, &x_1& \,-\,    &x_2&          &      & \,+\,   &x_4& &= 2\\
+     &x_1& \,+\, 2&x_2& \,+\, &x_3& \,+\, 2&x_4& &= 1\\
+\end{alignat*}
+\end{minipage}
+
+\subsection{Aufgabe}
+
+Bringen Sie das Gleichungssystem auf die gewohnte Form und lösen Sie das Gleichungssystem:
+\begin{flalign*}
+   x_1-4x_2 + 1 & = 2(x_2-x_1-1)\\
+\left(x_2-x_1\right)2 + 3\left(x_2+x_3\right) &= 8\\
+11x_3  &= 1 + 2\left(11-x_1-x_3\right)
+\end{flalign*}
+
+\newpage
+
+\subsection{Aufgabe}
+
+Ihre Firma betreibt einen eigenen Fuhrpark mit drei LKWs. Der Fuhrparkleiter hat Ihnen die gefahrenen Kilometer jedes LKWs und den gesamten Spritverbrauch von einer Woche aufgeschrieben:
+
+\begin{center}
+\begin{tabular}{r|c|c|c|c}
+& Kilometer & Kilometer & Kilometer & Spritverbrauch\\
+& LKW 1 & LKW 2 & LKW 3 & gesamt \\
+\hline
+Tag 1 & $100$ km  & $150$ km & $100$ km & $99 \,\ell$\\
+\hline
+Tag 2 & $150$ km  & $150$ km & $150$ km & $126 \,\ell$ \\
+\hline
+Tag 3 & $100$ km  & $100$ km & $150$ km & $97 \,\ell$ \\
+\hline
+Tag 4 & $100$ km  & $100$ km & $100$ km & $84 \,\ell$ \\
+\end{tabular}
+\end{center}
+
+Bestimmen Sie den durchschnittlichen Verbrauch der drei Fahrzeuge.
+
+\subsection{Aufgabe}
+
+Ihr Unternehmen stellt Kunststoffspritzgussteile her. Hierzu existieren als Ausgangsstoffe zwei verschiedene Kunststoff-Sorten: rotes Kunststoffgranulat und weißes Kunststoffgranulat.
+Sie produzieren drei verschiedene Produkte. Für das erste Produkt wird pro Stück $500$g vom roten Kuststoffgranulat und $300$g vom weißen benötigt, 
+für das zweite Produkt pro Stück nur $500$g vom weißen und für das dritte Produkt pro Stück $100$g vom roten und $200$g vom weißen.
+
+Ihr Betriebsleiter hat gemessen, dass für das erste Produkt pro Stück eine Energiemenge von $0.1$kWh, für das zweite Produkt von $0.05$kWh und für das dritte Produkt von $0.04$kWh benötigt werden.
+
+Ihr Produktionsbericht zeigt Ihnen, dass heute $140$kg vom roten Kunststoffgranulat und $205$kg vom weißen Kunststoffgranulat verbraucht wurden. Außerdem wurde
+eine Engergiemenge von $41$kWh verbraucht.
+
+Wie viele Stück wurden von jedem der Proukte heute hergestellt?
+
+
+
+\end{document}

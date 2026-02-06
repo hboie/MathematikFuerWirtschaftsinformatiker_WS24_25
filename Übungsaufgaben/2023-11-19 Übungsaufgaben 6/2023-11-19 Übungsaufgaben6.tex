@@ -1,0 +1,176 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{19.11.2023 -- Übungsaufgaben 6}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{6}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\begin{document}
+
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Gegeben sind die Vektoren $\vec{x}_1, \vec{x}_b\in\mathbb{R}^2$ mit
+\[
+\vec{x}_a=\begin{pmatrix} 3 \\ 1 \end{pmatrix}\qquad\qquad
+\vec{x}_b=\begin{pmatrix} -2 \\ 3 \end{pmatrix}
+\]
+Zeichnen Sie beide Vektoren in geeigetes Koordinatensystem ein.
+
+Wenden Sie auf beide Vektor die Matrix $A$ mit
+\renewcommand{\arraystretch}{2.2}
+\[
+A=\begin{pmatrix} 
+\dfrac{1}{2}\sqrt{3}	& -\dfrac{1}{2} \\
+\dfrac{1}{2} 		& \dfrac{1}{2}\sqrt{3}
+\end{pmatrix}
+\]
+\renewcommand{\arraystretch}{1}
+an und zeichnen Sie die Vektoren $\vec{y}_a$ und $\vec{y}_b$ ebenfalls in das Koordinatensystem ein:
+\[
+\vec{y}_a := A \cdot \vec{x}_a\qquad\qquad
+\vec{y}_b := A \cdot \vec{x}_b
+\]
+Wenden Sie auch auf die Vektoren $\vec{y}_a$ und $\vec{y}_b$ die Matrix $A$ an und zeichnen Sie die resultierenden Vektoren $\vec{z}_a$ und $\vec{z}_b$:
+\[
+\vec{z}_a := A \cdot \vec{y}_a\qquad\qquad
+\vec{z}_b := A \cdot \vec{y}_b
+\]
+ebenfalls in das Koordinatensystem ein.
+
+Bestimmen Sie die Matrix $B$ die angewendet auf die Vektoren $\vec{x}_1, \vec{x}_b$ direkt die Vektoren $\vec{z}_a$ und $\vec{z}_b$ ergibt:
+\[
+\vec{z}_a := B \cdot \vec{x}_a\qquad\qquad
+\vec{z}_b := B \cdot \vec{x}_b
+\]
+Beschreiben Sie die Wirkung der Matrizen $A$ und $B$ auf die Vektoren (Hinweis: $\sin(30^\circ)=\cos(60^\circ)=1/2$ und $\cos(30^\circ)=\sin(60^\circ)=1/2\sqrt{3}$)
+
+Prüfen Sie, ob die Matrix $A$ umkehrbar ist. Falls ja, bilden Sie die inverse Matrix $A^{-1}$.
+
+\subsection{Aufgabe}
+Gegen sind die Matrizen $A$, $B$ und $C$ mit:
+\[
+A=\begin{pmatrix} 
+2	& -3	& -1\\
+-2	& 5	& 3
+\end{pmatrix}\qquad\qquad
+B=\begin{pmatrix} 
+6	& -2\\
+2	& -1\\
+-3	& 2
+\end{pmatrix}\qquad\qquad
+C=\begin{pmatrix} 
+2	& -3\\
+-1	& 2
+\end{pmatrix}
+\]
+Berechnen Sie:
+\begin{flalign*}
+~~\text{(i)}&\quad A\cdot B&
+\\[1.3ex]
+~~\text{(ii)}&\quad B \cdot A&
+\\[1.3ex]
+~~\text{(iii)}&\quad C \cdot A&
+\\[1.3ex]
+~~\text{(iv)}&\quad C^T \cdot B^T&
+\\[1.3ex]
+~~\text{(v)}&\quad B \cdot C \cdot A&
+\\[1.3ex]
+~~\text{(vi)}&\quad B + A^T&
+\\[1.3ex]
+~~\text{(vii)}&\quad C \cdot A + (B \cdot C)^T&
+\end{flalign*}
+
+\subsection{Aufgabe}
+Berechnen Sie die Determinanten der Matrizen $A$, $B$ und $C$ mit:
+\renewcommand{\arraystretch}{1.3}
+\[
+A=\begin{pmatrix} 
+3	& 2 \\
+-2	& -5
+\end{pmatrix}\qquad\qquad
+B=\begin{pmatrix} 
+-1	& -2	& 3\\
+2	& -1	& -4\\
+-1	& 3	& 5
+\end{pmatrix}\qquad\qquad
+C=\begin{pmatrix} 
+2	& -5	& 3\\
+6	& -2	& -4\\
+-1	& 9	& -8
+\end{pmatrix}
+\]
+\renewcommand{\arraystretch}{1}
+
+\subsection{Aufgabe}
+Prüfen Sie, ob die Matrix $A$ invertiertbar ist, falls ja, bestimmen Sie $A^{-1}$:
+\renewcommand{\arraystretch}{2}
+\[
+A=\begin{pmatrix} 
+-1	& 0			& 1 \\
+2	& -\dfrac{1}{2}	& -1 \\ 
+-1	& 1			& 0 \\ 
+\end{pmatrix}\qquad\qquad
+\]
+\renewcommand{\arraystretch}{1}
+Prüfen Sie, ob Ihr Ergebnis richtig ist, in dem Sie $A \cdot A^{-1}$ berechnen.
+
+\subsection{Aufgabe}
+
+Bäckerei Heinrich ist die einzige Bäckerei im Dorf, 80\% der Dorfbewohner kaufen ihr Brot dort. 20\% der Dorfbewohner kaufen das Brot im Supermarkt im Nachbarort.
+Im Ort macht eine Filiale eines Discounters auf.
+Im Laufe des Jahres wandern 30\% der Kunden von Bäckerei Heinrich zum Discounter ab und 50\% der Kunden des Supermarkts im Nachbarort auch. Im selben Zeitraum kann 
+die Bäckerei Heinrich 20\% der Kunden des Supermarkts im Nachbarort für sich gewinnen.
+
+\begin{enumerate}[label=(\alph*)]
+\item Erstellen Sie einen Vektor, der die Verteilung der Marktanteile des Brot-Marktes im Dorf zu Beginn darstellt.
+\item Erstellen Sie die Übergangsmatrix, die die Veränderungen der Marktanteile beschreibt.
+\item Berechnungen Sie die Marktanteile nach Ablauf des Jahres.
+\item Im Folgejahr bemüht sich die Bäckerei Heinrich über Sonderpreisaktionen und gute Qualtiät der Produkte Kunden zurück zu gewinnen. Außerdem reduzierte der Supermarkt im Nachbarort 
+sein Brotsortiment und bietet nur noch Aufbackbrötchen an. Daher gewinnt die Bäckerei Heinrich 60\% der Kunden des Supermarkts für sich und 50\% der Kunden des Discounters auch. Jedoch
+wandern 10\% der Kunden von Bäckerei Heinrich und 20\% der Supermarkt-Kunde in der gleichen Zeit zum Discounter ab, Bäckerei Heinrich und der Discounter verlieren jeweils 5\% an den 
+Supermarkt. Wie sehen die Marktanteile nach diesem Zeitraum dann aus?
+\end{enumerate}
+
+\subsection{(K) Aufgabe}
+Wir betrachten eine allgemeine 2x2-Matrix:
+\[
+A=\begin{pmatrix} 
+a	& b \\
+c	& d \\ 
+\end{pmatrix}
+\]
+Bestimmen Sie die inverse Matrix $A^{-1}$ mit der Methode, die Sie in der Vorlesung kennengelernt haben. Begründen Sie, warum in diesem Fall die inverse Matrix nur
+existieren kann wenn $|A| \ne 0$.
+
+\end{document}

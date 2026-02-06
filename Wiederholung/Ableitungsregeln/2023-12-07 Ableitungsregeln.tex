@@ -1,0 +1,65 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{Ableitungsregeln}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+\DeclareMathOperator{\e}{\mathrm{e}}
+\begin{document}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\renewcommand\arraystretch{2.2}
+
+\subsection*{Ableitungsregeln}
+
+seinen $u$ und $v$ Funktionen, die auf $A$ differenzierbar sind, dann gilt auf $A$:
+
+\noindent\begin{tabular}{|L{4cm}|L{7cm}|L{7cm}|}
+\hline
+$f(x)=a\cdot u(x)$ & $f'(x)=a\cdot u'(x)$ & $a\in\mathbb{R}$\\[1.1ex]
+\hline
+$f(x)=u(x) + v(x)$ & $f'(x)=u'(x) + v\:\!'(x)$ &\\[1.1ex]
+\hline
+$f(x)=u(x) - v(x)$ & $f'(x)=u'(x) - v\:\!'(x)$ &\\[1.1ex]
+\hline
+$f(x)=u(x)\cdot v(x)$ & $f'(x)=u'(x)\cdot v(x) + u(x)\cdot v\:\!'(x)$ &\\[1.1ex]
+\hline
+$f(x)=\dfrac{u(x)}{v(x)}$ & $f'(x)=\dfrac{u'(x)\cdot v(x) - u(x)\cdot v\:\!'(x)}{v^2(x)}$ & $v(x)\neq 0 \,\,\forall x\in A$\\[1.1ex]
+\hline
+$f(x)=\dfrac{1}{v(x)}$ & $f'(x)=-\dfrac{v\:\!'(x)}{v^2(x)}$ & $v(x)\neq 0 \,\,\forall x\in A$\\[1.1ex]
+\hline
+$f(x)=u\bigl(v(x)\bigr)$ & $f'(x)=u'\bigl(v(x)\bigr)\cdot v\:\!'(x)$ &\\[1.1ex]
+\hline
+$f(x)=a$ & $f'(x)=0$ & $a\in\mathbb{R}$\\[1.1ex]
+\hline
+$f(x)=x^a$ & $f'(x)=a\cdot x^{a-1}$ & $a\in\mathbb{R}\setminus\{0\}$\\[1.1ex]
+\hline
+$f(x)=\e^x$ & $f'(x)=\e^x$ &\\[1.1ex]
+\hline
+$f(x)=\e^{ax}$ & $f'(x)=a\cdot\e^{ax}$ &$a\in\mathbb{R}\setminus\{0\}$\\[1.1ex]
+\hline
+$f(x)=\ln(x)$ & $f'(x)=\dfrac{1}{x}$ &\\[1.1ex]
+\hline
+$f(x)=a^x$ & $f'(x)=\ln a \cdot a^x$ &\\[1.1ex]
+\hline
+$f(x)=\sin(x)$ & $f'(x)=\cos(x)$ &\\[1.1ex]
+\hline
+$f(x)=\cos(x)$ & $f'(x)=-\sin(x)$ &\\[1.1ex]
+\hline
+\end{tabular}
+
+\end{document}

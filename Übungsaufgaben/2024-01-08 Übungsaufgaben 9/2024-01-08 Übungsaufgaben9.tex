@@ -1,0 +1,166 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=1cm, right=1cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[twoside]{fancyhdr}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[explicit]{titlesec}
+\usepackage[gen]{eurosym}
+\usepackage{hhline}
+\usepackage{enumitem,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{siunitx}  
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[ER,OL]{08.01.2024 -- Übungsaufgaben 9}
+\fancyhead[EL,OR]{HHN WS 2023/24}
+\fancyfoot[ER,OL]{Hans Boie}
+\fancyfoot[EL,OR]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand\mc[2]{
+    \multicolumn{2}{>{\hsize=\dimexpr2\hsize+2\tabcolsep+1\arrayrulewidth}#1}{#2}}
+
+\setcounter{section}{9}
+%\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{#1\quad\thesubsection}
+%\titleformat{\subsection}{\Large\bfseries}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries}{}{0pt}{#1 \thesubsection}
+
+\newcommand{\choice}{\begin{varwidth}{\textwidth}\begin{checkboxes}\choice\end{checkboxes}\end{varwidth}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+
+\newlist{multiplechoice}{itemize}{2}
+\setlist[multiplechoice]{label=$\square$}
+
+\DeclareMathOperator{\e}{\mathrm{e}}
+
+\begin{document}
+
+\sisetup{locale = DE}  
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\subsection{Aufgabe}
+
+Bestimmen Sie die ersten partiellen Ableitungen $\dfrac{\partial}{\partial x_1}f(x_1,x_2)$ und $\dfrac{\partial}{\partial x_2}f(x_1,x_2)$ für
+\begin{flalign*}
+~~\text{(a)}&\quad f(x_1,x_2)=2x_1^2-3x_2^2-5x_1+6x_2-35&
+\\[2.2ex]
+~~\text{(b)}&\quad f(x_1,x_2)=x_1^3-5x_2^2+6x_1^2\cdot x_2+3x_1\cdot x_2^2-7x_1\cdot x_2-123&
+\\[2.2ex]
+~~\text{(c)}&\quad f(x_1,x_2)=(x_1^2-2x_1+5)\cdot(2x_2^2-x_2+3)&
+\\[2.2ex]
+~~\text{(d)}&\quad f(x_1,x_2)=(x_1+x_2)\cdot\e^{x_2}&
+\\[2.2ex]
+~~\text{(e)}&\quad f(x_1,x_2)=x_1\e^{x_1+x_2}&
+\\[1ex]
+~~\text{(f)}&\quad f(x_1,x_2)=\frac{1}{2\pi}\e^{-\frac{x_1^2+x_2^2}{2}}&
+\\[1.5ex]
+~~\text{(g)}&\quad f(x_1,x_2)=\e^{x_1}\cdot\left(x_2^3-5x_2^2-7\right)&
+\\[2.2ex]
+~~\text{(h)}&\quad f(x_1,x_2)=\ln\left(x_1^2-x_2^2\right)&
+\\[1ex]
+~~\text{(i)}&\quad f(x_1,x_2)=\dfrac{x_1+x_2}{x_1^2+x_2^2+2}&
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Bestimmen Sie die ersten partiellen Ableitungen $\dfrac{\partial}{\partial x_1}f(x_1,x_2,x_3)$, $\dfrac{\partial}{\partial x_2}f(x_1,x_2,x_3)$ 
+und $\dfrac{\partial}{\partial x_3}f(x_1,x_2,x_3)$ für
+\begin{flalign*}
+~~\text{(a)}&\quad f(x_1,x_2,x_3)=x_1^2\cdot x_2^2-2x_2^2\cdot x_3^2-5x_1\cdot x_2\cdot x_3+5x_2\cdot x_3+12&
+\\[1.5ex]
+~~\text{(b)}&\quad f(x_1,x_2,x_3)=\e^{x_1}\cdot\e^{-x_2}\cdot\e^{x_3}&
+\\[1.5ex]
+~~\text{(c)}&\quad f(x_1,x_2,x_3)=x_1\left(\e^{x_2}+x_3^2\right)&
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Bestimmen Sie die ersten partiellen Ableitungen  $\dfrac{\partial}{\partial x_1}f(x_1,x_2)$ und $\dfrac{\partial}{\partial x_2}f(x_1,x_2)$ und
+die Hesse-Matrix $H_f(x_1,x_2)$ für
+\begin{flalign*}
+~~\text{(a)}&\quad f(x_1,x_2)=-x_1^3+5x_1^2-x_2^2+3x_2-7&
+\\[1.5ex]
+~~\text{(b)}&\quad f(x_1,x_2)=5x_1^2\cdot x_2+\dfrac{x_2^2}{x_1^3}&
+\\[1.5ex]
+~~\text{(c)}&\quad f(x_1,x_2)=\ln\left(x_1\cdot x_2\right)&
+\\[1.5ex]
+~~\text{(d)}&\quad f(x_1,x_2)=\sqrt{x_1^2 + x_2^2}&
+\end{flalign*}
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Funktion
+\[
+ f(x_1,x_2)=x_1^2 + 3x_2^2 - x_1\cdot x_2 - 7x_1 - 2x_2+3
+\]
+\begin{enumerate}
+\item Bestimmen Sie die ersten partiellen Ableitungen $\dfrac{\partial}{\partial x_1}f(x_1,x_2)$ und $\dfrac{\partial}{\partial x_2}f(x_1,x_2)$.
+\item Bestimmen Sie, welche Punkte $(x_1,x_2)$ die notwendige Bedingung für lokale Extremwerte erfüllen.
+\item Bestimmen Sie die Hesse-Matrix $H_f(x_1,x_2)$.
+\item Bei welchen Punkte aus (b) handelt es sich um lokale Extremwerte?
+\item Plotten Sie die Funktion $f$ im Bereich $x_1=-5\dots 15$ und $x_2=-5\dots 10$
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Funktion
+\[
+ f(x_1,x_2)=\left(\e^{\frac{x_1}{2}}+\e^{-\frac{x_1}{2}}\right)\cdot\left(x_2^3-3x_2^2+6\right)
+\]
+\begin{enumerate}
+\item Bestimmen Sie die ersten partiellen Ableitungen $\dfrac{\partial}{\partial x_1}f(x_1,x_2)$ und $\dfrac{\partial}{\partial x_2}f(x_1,x_2)$.
+\item Bestimmen Sie, welche Punkte $(x_1,x_2)$ die notwendige Bedingung für lokale Extremwerte erfüllen.
+\item Bestimmen Sie die zweiten partiellen Ableitungen von $f$
+\item Bei welchen Punkte aus (b) handelt es sich um lokale Extremwerte?
+\item Plotten Sie die Funktion $f$ im Bereich $x_1=-3\dots 3$ und $x_2=-1\dots 3$
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Eine Manufaktur stellt zwei Produkte her. Von Produkt A werden täglich $x_1$ Stück gefertigt, von Produkt B täglich $x_2$ Stück. Die Gesamtkosten für die Herstellung 
+sind gegeben durch:
+\[
+K(x_1,x_2)=33x_1+\frac{3}{2}x_1^2+22x_2+x_2^2-x_1\cdot x_2 + 250
+\]
+Die gesamte Produktion kann die Manufaktor verkaufen und erlöst dabei $72\euro$ pro Stück für Produkt A und $68\euro$ pro Stück für Produkte B.
+\begin{enumerate}
+\item Stellen Sie die Erlösfunktion auf.
+\item Stellen Sie die Gewinnfunktion $G(x_1,x_2)$ auf.
+\item Bei welchen Produktionsmengen $x_1$ und $x_2$ wird der Gewinn maximal?
+\end{enumerate}
+
+\subsection{Aufgabe}
+
+Betrachten Sie die Funktion 
+\begin{flalign*}
+f : \mathbb{R}^2 & \longrightarrow \mathbb{R} \\[0.5mm]
+(x_1,x_2) & \longmapsto f(x_1,x_2)=x_1^2+2x_1\cdot x_2
+\end{flalign*}
+unter der Nebenbedingung
+\[
+g(x_1,x_2)=2x_1+2x_2-8 \qquad\qquad g(x_1,x_2)=0
+\]
+\begin{enumerate}
+\item Ermitteln Sie die Extremwerte von $f$ indem Sie die Nebenbedingung in die Funktion $f$ einsetzen ("Variablensubstitution")
+\item Ermitteln Sie mit Hilfe von Lagrange-Multiplikatoren Kandidaten für Extremewerte von $f$ unter der Nebenbedingung $g(x_1,x_2)=0$
+\end{enumerate}
+
+\subsection{(K) Aufgabe}
+
+Betrachten Sie die Funktion 
+\begin{flalign*}
+f : \mathbb{R}^2 & \longrightarrow \mathbb{R} \\[0.5mm]
+(x_1,x_2) & \longmapsto f(x_1,x_2)=\frac{1}{3}x_1^3+x_1\cdot x_2 - x_2 - 3x_1
+\end{flalign*}
+unter der Nebenbedingung
+\[
+g(x_1,x_2)=x_2-x_1\cdot x_2-x_1^2 \qquad\qquad g(x_1,x_2)=0
+\]
+Ermitteln Sie die Extremwerte von $f$  indem Sie die Nebenbedingung geeignet umstellen und durch Einsetzen in die Funktion $f$ eine Variable eliminieren ("Variablensubstitution").
+ 
+\end{document}
